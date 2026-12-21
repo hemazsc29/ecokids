@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3fae5f">
+<title>EcoKids — إيكو كيدز مع ماريا</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EcoKids">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="تطبيق مهام بيئية للأطفال من 4 لـ 10 سنين، مع ماريا السلحفاة وشجرة بتكبر مع كل مهمة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EcoKids — إيكو كيدز">
+<meta property="og:description" content="مهام بيئية صغيرة كل يوم، وشجرة بتكبر مع طفلك.">
+<meta property="og:image" content="./icon-512.png">
+<style>
+  :root{
+    --green:#3fae5f; --green-d:#2b8a4a; --green-l:#e4f6e8;
+    --cyan:#39c6d6; --cyan-l:#e2f7fa;
+    --yellow:#ffcf4d; --yellow-l:#fff6da;
+    --cream:#fbf7ec; --ink:#1f3b2c; --ink-soft:#5d7a68;
+    --card:#ffffff; --line:#e6e0cf; --r:26px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:540px;margin:0 auto;padding:0 16px calc(112px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;gap:10px;padding:16px 16px 8px;max-width:540px;margin:0 auto}
+  .logo{font-size:20px;font-weight:900;letter-spacing:-.3px}
+  .logo span{color:var(--green)}
+  .score{
+    margin-inline-start:auto;display:flex;align-items:center;gap:6px;
+    background:var(--yellow-l);border:2px solid var(--yellow);border-radius:99px;
+    padding:6px 14px;font-weight:900;font-size:17px;
+  }
+  .modes{display:flex;gap:8px;padding:0 16px 14px;max-width:540px;margin:0 auto}
+  .mode{
+    flex:1;padding:12px 8px;border-radius:18px;border:2px solid var(--line);
+    background:#fff;font-weight:800;font-size:14px;color:var(--ink-soft);transition:.18s ease;
+  }
+  .mode.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 0 var(--green-d)}
+  .mode:active{transform:translateY(2px)}
+  .hero{
+    background:linear-gradient(170deg,#ffffff,#f2fbff);
+    border:2px solid var(--line);border-radius:32px;padding:18px 18px 10px;text-align:center;
+    box-shadow:0 8px 0 rgba(0,0,0,.04);
+  }
+  .hero h1{margin:6px 0 0;font-size:23px;font-weight:900}
+  .hero p{margin:6px 0 0;color:var(--ink-soft);font-size:14px}
+  .treebox{display:grid;place-items:center;margin:4px 0}
+  .stage{font-weight:900;font-size:15px;color:var(--green-d);background:var(--green-l);border-radius:99px;padding:6px 16px;display:inline-block}
+  .bigbtn{
+    display:block;width:100%;margin-top:14px;padding:20px;border-radius:24px;
+    background:var(--green);color:#fff;font-weight:900;font-size:19px;
+    box-shadow:0 6px 0 var(--green-d);transition:transform .1s ease;
+  }
+  .bigbtn.cyan{background:var(--cyan);box-shadow:0 6px 0 #23919c}
+  .bigbtn.yellow{background:var(--yellow);color:#6b4c00;box-shadow:0 6px 0 #d9a71f}
+  .bigbtn:active{transform:translateY(4px);box-shadow:none}
+  .sect{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 10px}
+  .sect h2{margin:0;font-size:18px;font-weight:900}
+  .sect span{font-size:13px;color:var(--ink-soft);font-weight:700}
+  .task{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+    background:var(--card);border:2px solid var(--line);border-radius:var(--r);
+    padding:14px;margin-bottom:12px;box-shadow:0 5px 0 rgba(0,0,0,.05);
+    transition:transform .1s ease,opacity .2s ease,background .2s ease;
+    cursor:pointer;
+  }
+  .task:active{transform:translateY(3px);box-shadow:none}
+  .task .emo{font-size:34px;line-height:1;width:44px;text-align:center;flex:0 0 auto}
+  .task .body{min-width:0}
+  .task .t{display:block;font-weight:900;font-size:16px}
+  .task .d{display:block;font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .task .acts{display:flex;flex-direction:column;align-items:center;gap:8px;margin-inline-start:auto;flex:0 0 auto}
+  .task .tick{
+    width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+    border:3px solid var(--line);display:grid;place-items:center;font-size:16px;color:transparent;font-weight:900;
+  }
+  .task.done{background:var(--green-l);border-color:#bfe8ca}
+  .task.done .t{color:var(--green-d)}
+  .task.done .tick{background:var(--green);border-color:var(--green);color:#fff}
+  .task[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .say{
+    width:38px;height:38px;border-radius:50%;background:var(--cyan-l);color:#17707a;
+    display:grid;place-items:center;border:2px solid var(--cyan);flex:0 0 auto;
+    transition:transform .1s ease,background .2s ease;
+  }
+  .say:active{transform:scale(.9)}
+  .say.speaking{background:var(--cyan);color:#fff}
+  .young .task{flex-direction:column;gap:6px;text-align:center;padding:18px 10px}
+  .young .task .emo{font-size:52px;width:auto}
+  .young .task .t{font-size:17px}
+  .young .task .d{display:none}
+  .young .task .acts{flex-direction:row;margin-inline-start:0;margin-top:8px;gap:12px}
+  .young .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .young .grid .task{margin-bottom:0}
+  .sortcard{
+    background:#fff;border:2px solid var(--line);border-radius:30px;padding:26px 18px;
+    text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.04);
+  }
+  .item{font-size:88px;line-height:1.1;margin:6px 0}
+  .itemname{font-weight:900;font-size:20px}
+  .bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .bin{
+    border-radius:22px;padding:16px 6px;font-weight:900;font-size:14px;
+    border:3px solid transparent;transition:transform .1s ease;
+  }
+  .bin span{display:block;font-size:30px;margin-bottom:4px}
+  .bin:active{transform:scale(.96)}
+  .bin.plastic{background:var(--cyan-l);color:#17707a;border-color:var(--cyan)}
+  .bin.paper{background:var(--yellow-l);color:#8a6100;border-color:var(--yellow)}
+  .bin.food{background:var(--green-l);color:var(--green-d);border-color:var(--green)}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .pop{animation:pop .35s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .badge{
+    background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px 12px;text-align:center;
+    opacity:.4;transition:.2s ease;
+  }
+  .badge.on{opacity:1;border-color:var(--yellow);background:var(--yellow-l);box-shadow:0 6px 0 rgba(255,207,77,.4)}
+  .badge .b{font-size:38px;line-height:1.2}
+  .badge .n{font-weight:900;font-size:14px;margin-top:4px}
+  .badge .s{font-size:11.5px;color:var(--ink-soft)}
+  .storybtn{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:right;
+    background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;
+    box-shadow:0 5px 0 rgba(0,0,0,.05);
+  }
+  .storybtn .e{font-size:38px}
+  .storybtn .t{display:block;font-weight:900;font-size:16px}
+  .storybtn .s{display:block;font-size:12.5px;color:var(--ink-soft)}
+  .reader{background:#fff;border:2px solid var(--line);border-radius:30px;padding:24px 20px;text-align:center}
+  .reader .big{font-size:76px;line-height:1.2;margin-bottom:10px}
+  .reader .txt{font-size:18px;font-weight:700;min-height:84px}
+  .saybig{
+    display:inline-flex;align-items:center;gap:8px;margin:8px auto 0;
+    background:var(--cyan-l);color:#17707a;border:2px solid var(--cyan);
+    border-radius:99px;padding:10px 20px;font-weight:900;font-size:14px;
+  }
+  .saybig.speaking{background:var(--cyan);color:#fff}
+  .dots{display:flex;gap:6px;justify-content:center;margin:16px 0}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .dots i.on{background:var(--green)}
+  nav{
+    position:fixed;inset-inline:0;bottom:0;display:flex;gap:2px;justify-content:center;
+    background:rgba(251,247,236,.96);backdrop-filter:blur(12px);
+    border-top:2px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  nav button{
+    flex:1;max-width:110px;padding:6px 0;border-radius:18px;color:var(--ink-soft);
+    font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  nav button svg{width:24px;height:24px;display:block}
+  nav button.on{color:var(--green-d);background:var(--green-l)}
+  .toast{
+    position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;
+    background:var(--green);color:#fff;font-weight:900;font-size:16px;padding:12px 22px;border-radius:99px;
+    opacity:0;transform:translateY(12px);transition:.25s ease;pointer-events:none;z-index:40;
+    box-shadow:0 8px 20px rgba(63,174,95,.4);
+  }
+  .toast.on{opacity:1;transform:none}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">إيكو <span>كيدز</span></div>
+  <div class="score">⭐ <span id="pts">0</span></div>
+</div>
+
+<div class="modes">
+  <button class="mode on" data-mode="young">🐣 صغيرين ٤-٦</button>
+  <button class="mode" data-mode="big">🦊 كبار ٧-١٠</button>
+</div>
+
+<div class="wrap" id="body">
+
+  <section id="v-home">
+    <div class="hero">
+      <div id="maria"></div>
+      <h1 id="hi">أهلًا! أنا ماريا 🐢</h1>
+      <p id="hi-sub">تعالى نعتني بكوكبنا سوا</p>
+      <div class="treebox" id="tree"></div>
+      <div class="stage" id="stage">بذرة صغيرة</div>
+      <button class="bigbtn" id="go-tasks">يلا نعمل مهمة 🌱</button>
+    </div>
+  </section>
+
+  <section id="v-tasks" hidden>
+    <div class="sect"><h2>مهام النهارده</h2><span id="taskcount"></span></div>
+    <div id="tasklist" class="grid"></div>
+    <button class="bigbtn cyan" id="go-sort">نلعب لعبة الفرز ♻️</button>
+  </section>
+
+  <section id="v-sort" hidden>
+    <div class="sect"><h2>فين يروح ده؟</h2><span id="sortscore">0 صح</span></div>
+    <div class="sortcard" id="sortcard">
+      <div class="item" id="sort-emo">🥤</div>
+      <div class="itemname" id="sort-name">كوباية بلاستيك</div>
+      <button class="saybig" id="sort-say">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>
+        اسمع
+      </button>
+      <div class="bins">
+        <button class="bin plastic" data-bin="plastic"><span>♻️</span>بلاستيك</button>
+        <button class="bin paper" data-bin="paper"><span>📄</span>ورق</button>
+        <button class="bin food" data-bin="food"><span>🍎</span>أكل</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-stars" hidden>
+    <div class="sect"><h2>نجومي وشاراتي</h2><span id="starcount"></span></div>
+    <div class="badges" id="badgelist"></div>
+  </section>
+
+  <section id="v-stories" hidden>
+    <div id="storylist"></div>
+    <div id="reader" hidden>
+      <div class="reader">
+        <div class="big" id="rd-emo">🌱</div>
+        <div class="txt" id="rd-txt"></div>
+        <button class="saybig" id="rd-say">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>
+          اسمع الصفحة
+        </button>
+        <div class="dots" id="rd-dots"></div>
+        <button class="bigbtn yellow" id="rd-next">التالي</button>
+        <button class="bigbtn" id="rd-back" style="background:#eee;color:#333;box-shadow:0 6px 0 #d6d0c0">رجوع للقصص</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav>
+  <button data-view="home" class="on" aria-label="البيت">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+    البيت
+  </button>
+  <button data-view="tasks" aria-label="مهام">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+    مهام
+  </button>
+  <button data-view="sort" aria-label="لعبة">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-2.5-2.5"/><path d="M17 17H7l2.5 2.5"/><path d="M17 7a5 5 0 0 1 0 10"/><path d="M7 17A5 5 0 0 1 7 7"/></svg>
+    لعبة
+  </button>
+  <button data-view="stars" aria-label="نجوم">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 18l-5.8 3 1.1-6.5L2.5 9.9l6.6-1z"/></svg>
+    نجوم
+  </button>
+  <button data-view="stories" aria-label="قصص">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg>
+    قصص
+  </button>
+</nav>
+
+<div class="toast" id="toast">برافو! ⭐</div>
+
+<script>
+"use strict";
+var TASKS = [
+  {id:"tap",  e:"💧", y:"اقفل الحنفية",        b:"اقفل الحنفية وانت بتغسل سنانك"},
+  {id:"light",e:"💡", y:"اطفي النور",           b:"اطفي النور لما تخرج من الأوضة"},
+  {id:"sort", e:"♻️", y:"افصل الزبالة",         b:"افصل الورق والبلاستيك في كيسين"},
+  {id:"plant",e:"🌿", y:"اسقي النبتة",          b:"اسقي نبتة أو ازرع بذرة"},
+  {id:"bag",  e:"🛍️", y:"خد شنطة قماش",        b:"استخدم شنطة قماش بدل كيس بلاستيك"},
+  {id:"bird", e:"🐦", y:"مية للعصافير",         b:"حط مية للعصافير أو القطط"},
+  {id:"paper",e:"📄", y:"وشين الورقة",          b:"استخدم وشين الورقة"},
+  {id:"walk", e:"🚶", y:"امشي مشوار",           b:"امشي مشوار قصير بدل العربية"}
+];
+var SORT_ITEMS = [
+  {e:"🥤", n:"كوباية بلاستيك", bin:"plastic"},
+  {e:"🍌", n:"قشرة موز",       bin:"food"},
+  {e:"📰", n:"جورنال قديم",    bin:"paper"},
+  {e:"🍾", n:"إزازة بلاستيك",  bin:"plastic"},
+  {e:"🍎", n:"تفاحة مأكولة",   bin:"food"},
+  {e:"📦", n:"كرتونة",         bin:"paper"},
+  {e:"🛍️", n:"كيس بلاستيك",   bin:"plastic"},
+  {e:"🥕", n:"قشر جزر",        bin:"food"},
+  {e:"📄", n:"ورقة مرسومة",    bin:"paper"},
+  {e:"🧃", n:"علبة عصير",      bin:"plastic"},
+  {e:"🍞", n:"عيش ناشف",       bin:"food"},
+  {e:"📚", n:"دفتر خلص",       bin:"paper"}
+];
+var BADGES = [
+  {id:"first",  e:"🌱", n:"أول خطوة",   s:"أول مهمة"},
+  {id:"five",   e:"🌿", n:"نشيط",        s:"٥ مهام"},
+  {id:"ten",    e:"🌳", n:"بطل البيئة",  s:"١٠ مهام"},
+  {id:"sorter", e:"♻️", n:"خبير فرز",    s:"١٠ فرازات صح"},
+  {id:"reader", e:"📖", n:"قاريء",       s:"قصتين"},
+  {id:"star",   e:"⭐", n:"نجم لامع",    s:"٥٠ نقطة"}
+];
+var STORIES = [
+  {t:"ماريا والبحر", s:"قصة عن البلاستيك", pages:[
+    {e:"🐢", x:"ماريا كانت بتعوم في البحر وفرحانة."},
+    {e:"🛍️", x:"لقيت كيس بلاستيك عايم جنبها."},
+    {e:"😟", x:"الكيس كان بيلف حوالين السلاحف الصغيرة."},
+    {e:"🤝", x:"ماريا نادت أصحابها وشالوا الكيس من المية."},
+    {e:"🎉", x:"البحر رجع نضيف، والسلاحف لعبت تاني!"}
+  ]},
+  {t:"شجرة المدرسة", s:"قصة عن الزرع", pages:[
+    {e:"🏫", x:"في المدرسة كانت فيه أرض فاضية."},
+    {e:"🌱", x:"الأطفال زرعوا بذرة صغيرة سوا."},
+    {e:"💧", x:"كل يوم واحد بيسقيها ويتابعها."},
+    {e:"🌳", x:"بعد شهور بقت شجرة كبيرة بتدي ظل."},
+    {e:"🐦", x:"العصافير جت تعيش فيها. أحلى نتيجة!"}
+  ]},
+  {t:"نور والكهربا", s:"قصة عن التوفير", pages:[
+    {e:"🏠", x:"نور كان بينسى النور مفتوح لما يخرج."},
+    {e:"💡", x:"مامته قالتله: الكهربا بتيجي من مصانع بتلوث الهوا."},
+    {e:"🤔", x:"نور فكر وقال: أنا أقدر أساعد!"},
+    {e:"🔌", x:"بقى يطفي النور والشاحن كل مرة."},
+    {e:"🌍", x:"والشهر اللي بعده، فاتورة البيت قلت!"}
+  ]}
+];
+var SPEAKER = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>';
+
+var KEY = "ecokids.v1";
+var S = null;
+
+function today(){ return new Date().toISOString().slice(0,10); }
+function load(){ try{ var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){} return null; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function newState(){
+  return { mode:"young", points:0, day:today(), done:[], sortRight:0, sortTotal:0,
+           stories:[], badges:[], tasksTotal:0 };
+}
+function $(id){ return document.getElementById(id); }
+var toastTimer=null;
+function toast(msg, ms){
+  var t=$("toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("on"); }, ms || 1200);
+}
+
+function dailyLimit(){ return S.mode === "young" ? 3 : 5; }
+function pickDaily(day){
+  var pool = TASKS.slice();
+  var seed = 7;
+  for(var i=0;i<day.length;i++) seed = (seed*31 + day.charCodeAt(i)) >>> 0;
+  var out = [];
+  var n = dailyLimit();
+  for(var k=0;k<n && pool.length;k++){
+    seed = (seed*1103515245 + 12345) >>> 0;
+    out.push(pool.splice(seed % pool.length, 1)[0]);
+  }
+  return out;
+}
+function stageFor(p){
+  if(p >= 200) return {name:"شجرة كبيرة", r:1};
+  if(p >= 120) return {name:"شجرة", r:.85};
+  if(p >= 60)  return {name:"شجرة صغيرة", r:.62};
+  if(p >= 20)  return {name:"برعم", r:.4};
+  return {name:"بذرة صغيرة", r:.22};
+}
+
+/* ---------- speech ---------- */
+var synth = window.speechSynthesis || null;
+var voices = [];
+var lastSpeechError = "";
+function refreshVoices(){
+  if(!synth) return;
+  try{ voices = synth.getVoices() || []; }catch(e){ voices = []; }
+}
+if(synth){
+  refreshVoices();
+  if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = refreshVoices;
+}
+function arabicVoice(){
+  for(var i=0;i<voices.length;i++){ if(/^ar([-_]|$)/i.test(voices[i].lang)) return voices[i]; }
+  return null;
+}
+function whenVoicesReady(cb){
+  refreshVoices();
+  if(voices.length || !synth){ cb(voices); return; }
+  var done = false;
+  function finish(){
+    if(done) return;
+    done = true;
+    refreshVoices();
+    cb(voices);
+  }
+  try{ synth.addEventListener("voiceschanged", finish); }catch(e){}
+  setTimeout(finish, 700);
+}
+var speakingBtn = null;
+function clearSpeaking(){
+  if(speakingBtn){ speakingBtn.classList.remove("speaking"); speakingBtn = null; }
+}
+function stopSpeech(){
+  if(synth){ try{ synth.cancel(); }catch(e){} }
+  clearSpeaking();
+}
+function speak(text, btn, done){
+  if(!synth){
+    toast("الجهاز ده مش بيدعم الصوت", 2500);
+    if(done) done("unsupported");
+    return;
+  }
+  var same = Boolean(btn) && (speakingBtn === btn) && synth.speaking;
+  try{ synth.cancel(); }catch(e){}
+  clearSpeaking();
+  if(same){ if(done) done("stopped"); return; }
+  if(btn){ btn.classList.add("speaking"); speakingBtn = btn; }
+  whenVoicesReady(function(){
+    try{ synth.resume(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ar-EG";
+    u.rate = 0.85;
+    u.pitch = 1.05;
+    u.volume = 1;
+    var ar = arabicVoice();
+    if(ar) u.voice = ar;
+    u.onstart = function(){ lastSpeechError = ""; };
+    u.onend = function(){ clearSpeaking(); if(done) done("ok"); };
+    u.onerror = function(ev){
+      lastSpeechError = (ev && ev.error) ? ev.error : "error";
+      clearSpeaking();
+      if(done) done(lastSpeechError);
+    };
+    setTimeout(function(){
+      try{ synth.speak(u); }
+      catch(e){ lastSpeechError = "exception"; clearSpeaking(); if(done) done("exception"); }
+    }, 40);
+  });
+}
+
+/* ---------- maria ---------- */
+function mariaSVG(){
+  return '<svg width="160" height="140" viewBox="0 0 160 140" aria-label="ماريا السلحفاة">' +
+    '<ellipse cx="80" cy="133" rx="46" ry="6" fill="#e7e0cc"/>' +
+    '<ellipse cx="30" cy="106" rx="16" ry="10" fill="#2b8a4a" transform="rotate(-30 30 106)"/>' +
+    '<ellipse cx="130" cy="106" rx="16" ry="10" fill="#2b8a4a" transform="rotate(30 130 106)"/>' +
+    '<ellipse cx="80" cy="64" rx="50" ry="40" fill="#2b8a4a"/>' +
+    '<ellipse cx="80" cy="64" rx="41" ry="32" fill="#3fae5f"/>' +
+    '<path d="M80 36 l15 11 -6 17 h-18 l-6 -17z" fill="#2b8a4a" opacity=".4"/>' +
+    '<path d="M50 60 l13 -7 7 15 -13 9z" fill="#2b8a4a" opacity=".28"/>' +
+    '<path d="M110 60 l-13 -7 -7 15 13 9z" fill="#2b8a4a" opacity=".28"/>' +
+    '<circle cx="80" cy="104" r="24" fill="#8ed9a5"/>' +
+    '<circle cx="63" cy="110" r="5" fill="#ffb3b3" opacity=".75"/>' +
+    '<circle cx="97" cy="110" r="5" fill="#ffb3b3" opacity=".75"/>' +
+    '<circle cx="71" cy="100" r="7.5" fill="#ffffff"/>' +
+    '<circle cx="89" cy="100" r="7.5" fill="#ffffff"/>' +
+    '<circle cx="71" cy="101" r="4" fill="#1f3b2c"/>' +
+    '<circle cx="89" cy="101" r="4" fill="#1f3b2c"/>' +
+    '<circle cx="72.6" cy="99" r="1.6" fill="#ffffff"/>' +
+    '<circle cx="90.6" cy="99" r="1.6" fill="#ffffff"/>' +
+    '<path d="M70 112 q10 9 20 0" stroke="#1f3b2c" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="26" cy="80" rx="18" ry="11" fill="#57c47a" transform="rotate(-28 26 80)"/>' +
+    '<ellipse cx="134" cy="80" rx="18" ry="11" fill="#57c47a" transform="rotate(28 134 80)"/>' +
+    '</svg>';
+}
+function treeSVG(r){
+  var s = 60 + r*70, h = 60 + r*70;
+  return '<svg width="' + Math.round(s) + '" height="' + Math.round(h) + '" viewBox="0 0 120 130" aria-label="شجرة">' +
+    '<ellipse cx="60" cy="124" rx="34" ry="5" fill="#e7e0cc"/>' +
+    '<rect x="55" y="86" width="10" height="38" rx="4" fill="#a97b4f"/>' +
+    '<circle cx="60" cy="66" r="' + (12 + r*30) + '" fill="#3fae5f"/>' +
+    '<circle cx="40" cy="80" r="' + (8 + r*22) + '" fill="#57c47a"/>' +
+    '<circle cx="80" cy="80" r="' + (8 + r*22) + '" fill="#57c47a"/>' +
+    (r > .5 ? '<circle cx="60" cy="44" r="' + (8 + r*18) + '" fill="#7ad694"/>' : '') +
+    '</svg>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  if(S.day !== today()){ S.day = today(); S.done = []; }
+  save();
+  document.body.classList.toggle("young", S.mode === "young");
+  var modes = document.querySelectorAll(".mode");
+  for(var i=0;i<modes.length;i++) modes[i].classList.toggle("on", modes[i].dataset.mode === S.mode);
+  $("pts").textContent = S.points;
+  $("maria").innerHTML = mariaSVG();
+  var st = stageFor(S.points);
+  $("tree").innerHTML = treeSVG(st.r);
+  $("stage").textContent = st.name;
+  $("hi-sub").textContent = S.mode === "young"
+    ? "تعالى نعتني بكوكبنا سوا"
+    : "كل مهمة بتعملها بتحمي حاجة حقيقية";
+  renderTasks(); renderSortScore(); renderBadges(); renderStories();
+}
+function renderTasks(){
+  var list = $("tasklist");
+  list.innerHTML = "";
+  var items = pickDaily(S.day);
+  var limit = dailyLimit();
+  $("taskcount").textContent = S.done.length + " من " + limit;
+  items.forEach(function(t){
+    var done = S.done.indexOf(t.id) >= 0;
+    var text = S.mode === "young" ? t.y : t.b;
+    var card = document.createElement("div");
+    card.className = "task" + (done ? " done" : "");
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
+    if(!done && S.done.length >= limit) card.setAttribute("aria-disabled", "true");
+
+    var emo = document.createElement("span"); emo.className = "emo"; emo.textContent = t.e;
+    var body = document.createElement("span"); body.className = "body";
+    var tt = document.createElement("span"); tt.className = "t"; tt.textContent = text;
+    body.appendChild(tt);
+    if(S.mode !== "young"){
+      var dd = document.createElement("span"); dd.className = "d"; dd.textContent = "+10 نقط";
+      body.appendChild(dd);
+    }
+    var acts = document.createElement("span"); acts.className = "acts";
+    var say = document.createElement("button");
+    say.className = "say";
+    say.setAttribute("aria-label", "اسمع المهمة");
+    say.innerHTML = SPEAKER;
+    say.addEventListener("click", function(ev){ ev.stopPropagation(); speak(text, say); });
+    var tick = document.createElement("span"); tick.className = "tick"; tick.textContent = "✓";
+    acts.appendChild(say); acts.appendChild(tick);
+
+    card.appendChild(emo); card.appendChild(body); card.appendChild(acts);
+    card.addEventListener("click", function(){ completeTask(t, card); });
+    card.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); completeTask(t, card); }
+    });
+    list.appendChild(card);
+  });
+}
+function completeTask(t, el){
+  if(S.done.indexOf(t.id) >= 0) return;
+  if(S.done.length >= dailyLimit()) return;
+  stopSpeech();
+  S.done.push(t.id);
+  S.points += 10;
+  S.tasksTotal += 1;
+  award(); save();
+  el.classList.add("pop");
+  toast("برافو ماريا! ⭐");
+  render();
+}
+function award(){
+  function give(id){ if(S.badges.indexOf(id) < 0) S.badges.push(id); }
+  if(S.tasksTotal >= 1) give("first");
+  if(S.tasksTotal >= 5) give("five");
+  if(S.tasksTotal >= 10) give("ten");
+  if(S.sortRight >= 10) give("sorter");
+  if(S.stories.length >= 2) give("reader");
+  if(S.points >= 50) give("star");
+}
+function renderSortScore(){ $("sortscore").textContent = S.sortRight + " صح"; }
+function renderBadges(){
+  var wrap = $("badgelist");
+  wrap.innerHTML = "";
+  $("starcount").textContent = S.points + " نقطة";
+  BADGES.forEach(function(b){
+    var on = S.badges.indexOf(b.id) >= 0;
+    var d = document.createElement("div");
+    d.className = "badge" + (on ? " on" : "");
+    var e = document.createElement("div"); e.className = "b"; e.textContent = b.e;
+    var n = document.createElement("div"); n.className = "n"; n.textContent = b.n;
+    var s = document.createElement("div"); s.className = "s"; s.textContent = b.s;
+    d.appendChild(e); d.appendChild(n); d.appendChild(s);
+    wrap.appendChild(d);
+  });
+}
+function renderStories(){
+  var list = $("storylist");
+  list.innerHTML = "";
+  STORIES.forEach(function(st, i){
+    var b = document.createElement("button");
+    b.className = "storybtn";
+    var e = document.createElement("span"); e.className = "e"; e.textContent = st.pages[0].e;
+    var body = document.createElement("span");
+    var t = document.createElement("span"); t.className = "t"; t.textContent = st.t;
+    var s = document.createElement("span"); s.className = "s";
+    s.textContent = st.s + " · " + st.pages.length + " صفحات";
+    body.appendChild(t); body.appendChild(s);
+    b.appendChild(e); b.appendChild(body);
+    b.addEventListener("click", function(){ openStory(i); });
+    list.appendChild(b);
+  });
+}
+var currentSort = null;
+function nextSort(){
+  var idx = Math.floor(Math.random() * SORT_ITEMS.length);
+  currentSort = SORT_ITEMS[idx];
+  $("sort-emo").textContent = currentSort.e;
+  $("sort-name").textContent = currentSort.n;
+  $("sortcard").classList.remove("shake");
+}
+var bins = document.querySelectorAll(".bin");
+for(var bi=0; bi<bins.length; bi++){
+  bins[bi].addEventListener("click", function(ev){
+    var b = ev.currentTarget;
+    if(!currentSort) return;
+    stopSpeech();
+    if(b.dataset.bin === currentSort.bin){
+      S.sortRight += 1; S.sortTotal += 1; S.points += 5;
+      award(); save();
+      toast("صح! ⭐");
+      renderSortScore(); $("pts").textContent = S.points;
+      nextSort();
+    } else {
+      $("sortcard").classList.add("shake");
+      setTimeout(function(){ $("sortcard").classList.remove("shake"); }, 420);
+      toast("جرّب تاني 🤔");
+    }
+  });
+}
+var openIdx = -1, pageIdx = 0;
+function openStory(i){
+  stopSpeech();
+  openIdx = i; pageIdx = 0;
+  $("storylist").hidden = true;
+  $("reader").hidden = false;
+  if(S.stories.indexOf(i) < 0){ S.stories.push(i); award(); save(); }
+  drawPage();
+}
+function drawPage(){
+  var st = STORIES[openIdx];
+  $("rd-emo").textContent = st.pages[pageIdx].e;
+  $("rd-txt").textContent = st.pages[pageIdx].x;
+  var dots = $("rd-dots"); dots.innerHTML = "";
+  st.pages.forEach(function(_, k){
+    var i = document.createElement("i");
+    if(k === pageIdx) i.className = "on";
+    dots.appendChild(i);
+  });
+  $("rd-next").textContent = pageIdx === st.pages.length - 1 ? "خلصت القصة 🎉" : "التالي";
+}
+$("rd-say").addEventListener("click", function(ev){
+  var st = STORIES[openIdx];
+  if(!st) return;
+  speak(st.pages[pageIdx].x, ev.currentTarget);
+});
+$("sort-say").addEventListener("click", function(ev){
+  if(!currentSort) return;
+  speak(currentSort.n, ev.currentTarget);
+});
+$("rd-next").addEventListener("click", function(){
+  stopSpeech();
+  var st = STORIES[openIdx];
+  if(pageIdx < st.pages.length - 1){ pageIdx++; drawPage(); return; }
+  $("reader").hidden = true;
+  $("storylist").hidden = false;
+  toast("قصة جميلة! 📖");
+});
+$("rd-back").addEventListener("click", function(){
+  stopSpeech();
+  $("reader").hidden = true;
+  $("storylist").hidden = false;
+});
+var views = ["home","tasks","sort","stars","stories"];
+var navBtns = document.querySelectorAll("nav button");
+for(var ni=0; ni<navBtns.length; ni++){
+  navBtns[ni].addEventListener("click", function(ev){
+    var b = ev.currentTarget;
+    stopSpeech();
+    for(var k=0;k<navBtns.length;k++) navBtns[k].classList.remove("on");
+    b.classList.add("on");
+    views.forEach(function(v){ $("v-" + v).hidden = (v !== b.dataset.view); });
+    if(b.dataset.view === "sort") nextSort();
+    window.scrollTo(0,0);
+  });
+}
+var modeBtns = document.querySelectorAll(".mode");
+for(var mi=0; mi<modeBtns.length; mi++){
+  modeBtns[mi].addEventListener("click", function(ev){
+    stopSpeech();
+    S.mode = ev.currentTarget.dataset.mode;
+    S.done = [];
+    save(); render();
+  });
+}
+$("go-tasks").addEventListener("click", function(){
+  document.querySelector('nav button[data-view="tasks"]').click();
+});
+$("go-sort").addEventListener("click", function(){
+  document.querySelector('nav button[data-view="sort"]').click();
+});
+S = load() || newState();
+if(!S.badges) S.badges = [];
+if(!S.stories) S.stories = [];
+render();
+nextSort();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
