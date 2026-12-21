@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3fae5f">
-<title>EcoKids — إيكو كيدز مع ماريا</title>
+<title>EcoKids — إيكو كيدز</title>
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EcoKids">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="تطبيق مهام بيئية للأطفال من 4 لـ 10 سنين، مع ماريا السلحفاة وشجرة بتكبر مع كل مهمة.">
+<meta name="description" content="تطبيق مهام بيئية للأطفال من 4 لـ 10 سنين، مع سلحفاة بيختار الطفل اسمها وشجرة بتكبر مع كل مهمة.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="EcoKids — إيكو كيدز">
 <meta property="og:description" content="مهام بيئية صغيرة كل يوم، وشجرة بتكبر مع طفلك.">
@@ -163,6 +163,73 @@
   }
   nav button svg{width:24px;height:24px;display:block}
   nav button.on{color:var(--green-d);background:var(--green-l)}
+  .voice-test{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+    background:#fff;border:2px solid var(--line);border-radius:99px;
+    padding:10px 18px;font-weight:800;font-size:14px;color:var(--ink-soft);
+  }
+  .voice-test.speaking{background:var(--cyan);border-color:var(--cyan);color:#fff}
+  .welcome{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#f2fbff,#fbf7ec);display:grid;align-content:center;justify-items:center;padding:26px 20px;text-align:center;overflow:auto}
+  .welcome .box{max-width:440px;width:100%;background:#fff;border:2px solid var(--line);border-radius:32px;padding:20px 18px 22px;box-shadow:0 10px 0 rgba(0,0,0,.05)}
+  .welcome h2{margin:8px 0 0;font-size:20px;font-weight:900;line-height:1.6}
+  .welcome input{width:100%;margin-top:16px;background:var(--cream);border:2px solid var(--line);border-radius:18px;padding:15px;font:inherit;font-size:18px;text-align:center;font-weight:900;color:var(--ink);outline:none}
+  .welcome input:focus{border-color:var(--green);background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .chip{background:var(--green-l);border:2px solid #bfe8ca;border-radius:99px;padding:9px 16px;font-weight:800;font-size:14px;color:var(--green-d)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  .welcome .bigbtn{margin-top:18px}
+  .cert{margin-top:18px;background:#fff;border:3px dashed var(--yellow);border-radius:26px;padding:20px 16px;text-align:center}
+  .cert .t{font-weight:900;font-size:16px;color:#8a6100}
+  .cert .n{font-size:26px;font-weight:900;color:var(--green-d);margin:8px 0 6px}
+  .cert .s{font-size:13px;color:var(--ink-soft);line-height:1.7}
+  .gear{margin-inline-start:8px;width:42px;height:42px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:18px;display:grid;place-items:center}
+  .sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:grid;align-items:end}
+  .sheet .inner{background:#fff;border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
+  .sheet h3{margin:0 0 4px;font-size:18px;font-weight:900}
+  .sheet .btn{margin-top:0}
+.mission{background:linear-gradient(160deg,#ffffff,#f2fbff);border:2px solid var(--line);border-radius:28px;padding:16px;margin-top:14px;box-shadow:0 8px 0 rgba(0,0,0,.04)}
+.mission .lbl{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px;color:var(--ink-soft)}
+.mission .lbl b{background:var(--yellow);color:#6b4c00;border-radius:99px;padding:3px 10px;font-size:11px}
+.mission .row{display:flex;align-items:center;gap:12px;margin-top:10px}
+.mission .em{font-size:42px;line-height:1}
+.mission .tx{font-weight:900;font-size:17px;line-height:1.4}
+.mission .done{color:var(--green-d)}
+.mission .btn2{width:100%;margin-top:12px;padding:15px;border-radius:20px;background:var(--green);color:#fff;font-weight:900;font-size:16px;box-shadow:0 5px 0 var(--green-d)}
+.mission .btn2[disabled]{background:#d9e6dc;color:#7b9484;box-shadow:0 5px 0 #c8d8cc}
+.streak{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;background:var(--yellow-l);border:2px solid var(--yellow);border-radius:99px;padding:8px 16px;font-weight:900;font-size:14px;color:#8a6100}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quick button{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 10px;font-weight:900;font-size:14px;box-shadow:0 5px 0 rgba(0,0,0,.05)}
+.quick button span{display:block;font-size:26px;margin-bottom:4px}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sitem{background:#fff;border:2px solid var(--line);border-radius:24px;padding:14px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.05)}
+.sitem .e{font-size:40px}
+.sitem .n{font-weight:900;font-size:15px;margin-top:4px}
+.sitem .c{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.sitem button{margin-top:10px;width:100%;padding:10px;border-radius:14px;font-weight:900;font-size:13px;background:var(--green);color:#fff}
+.sitem button.off{background:#e8ece9;color:#7b9484}
+.sitem button.wear{background:var(--cyan);color:#0b4b53}
+.roof{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.roof .dec{background:var(--green-l);border:2px solid #bfe8ca;border-radius:16px;padding:8px 12px;font-size:22px}
+.stage2{position:relative;height:300px;background:linear-gradient(180deg,#eaf7ff,#f7fdf8);border:2px solid var(--line);border-radius:26px;overflow:hidden;margin-top:12px}
+.falling{position:absolute;left:50%;transform:translateX(-50%);font-size:46px;transition:top linear}
+.bins2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.lvlbar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.lvlbar button{background:#fff;border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:900;font-size:13px}
+.lvlbar button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.plantcard{background:#fff;border:2px solid var(--line);border-radius:26px;padding:16px;margin-bottom:12px;box-shadow:0 5px 0 rgba(0,0,0,.05)}
+.plantcard .h{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}
+.plantcard .h span{font-size:34px}
+.plantcard ol{margin:10px 18px 0 0;padding:0;font-size:14px;line-height:1.9;color:var(--ink-soft)}
+.plantcard .water{width:100%;margin-top:12px;padding:12px;border-radius:16px;background:var(--cyan);color:#0b4b53;font-weight:900}
+.plantcard .water[disabled]{background:#e8ece9;color:#7b9484}
+.famrow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:10px}
+.famrow .rk{width:30px;height:30px;border-radius:50%;background:var(--yellow-l);border:2px solid var(--yellow);display:grid;place-items:center;font-weight:900;font-size:14px;color:#8a6100}
+.famrow .nm{font-weight:900;font-size:16px}
+.famrow .pt{margin-inline-start:auto;font-weight:900;color:var(--green-d)}
+.famrow.on{border-color:var(--green);background:var(--green-l)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:13px;color:var(--ink-soft)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
   .toast{
     position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;
     background:var(--green);color:#fff;font-weight:900;font-size:16px;padding:12px 22px;border-radius:99px;
@@ -177,7 +244,7 @@
 
 <div class="top">
   <div class="logo">إيكو <span>كيدز</span></div>
-  <div class="score">⭐ <span id="pts">0</span></div>
+  <div class="score">⭐ <span id="pts">0</span></div><button class="gear" id="open-settings" aria-label="settings">⚙</button>
 </div>
 
 <div class="modes">
@@ -194,7 +261,19 @@
       <p id="hi-sub">تعالى نعتني بكوكبنا سوا</p>
       <div class="treebox" id="tree"></div>
       <div class="stage" id="stage">بذرة صغيرة</div>
-      <button class="bigbtn" id="go-tasks">يلا نعمل مهمة 🌱</button>
+      <div class="roof" id="roof"></div>
+      <div class="streak" id="streak">🔥 سلسلة الأيام: 0</div>
+      <div class="mission">
+        <div class="lbl"><b>مهمة اليوم</b><span id="mission-date"></span></div>
+        <div class="row"><span class="em" id="mission-em">🌱</span><span class="tx" id="mission-tx">—</span></div>
+        <button class="btn2" id="mission-done">خلصت ✓</button>
+      </div>
+      <div class="quick">
+        <button data-go="stories"><span>📖</span>قصص</button>
+        <button data-go="plant"><span>🌿</span>ازرع دلوقتي</button>
+        <button data-go="family"><span>👨‍👩‍👧</span>تحدي العيلة</button>
+        <button data-go="tasks"><span>🎯</span>كل المهام</button>
+      </div>
     </div>
   </section>
 
@@ -205,18 +284,42 @@
   </section>
 
   <section id="v-sort" hidden>
-    <div class="sect"><h2>فين يروح ده؟</h2><span id="sortscore">0 صح</span></div>
-    <div class="sortcard" id="sortcard">
-      <div class="item" id="sort-emo">🥤</div>
-      <div class="itemname" id="sort-name">كوباية بلاستيك</div>
-      <button class="saybig" id="sort-say">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>
-        اسمع
-      </button>
-      <div class="bins">
-        <button class="bin plastic" data-bin="plastic"><span>♻️</span>بلاستيك</button>
-        <button class="bin paper" data-bin="paper"><span>📄</span>ورق</button>
-        <button class="bin food" data-bin="food"><span>🍎</span>أكل</button>
+    <div class="tabs">
+      <button data-tab="fall" class="on">♻️ لعبة الزبالة</button>
+      <button data-tab="quick">⚡ اللعبة السريعة</button>
+    </div>
+
+    <div id="g-fall">
+      <div class="sect"><h2>حط كل حاجة في صندوقها</h2><span id="fall-score">0 صح</span></div>
+      <div class="lvlbar" id="fall-levels">
+        <button data-lvl="1" class="on">مستوى ١</button>
+        <button data-lvl="2">مستوى ٢</button>
+        <button data-lvl="3">مستوى ٣</button>
+      </div>
+      <div class="stage2" id="stage2"><div class="falling" id="falling" hidden>🥤</div></div>
+      <div class="bins2">
+        <button class="bin plastic" data-fbin="plastic"><span>♻️</span>بلاستيك</button>
+        <button class="bin paper" data-fbin="paper"><span>📄</span>ورق</button>
+        <button class="bin food" data-fbin="food"><span>🍎</span>أكل</button>
+      </div>
+      <button class="bigbtn" id="fall-start">ابدأ اللعب ▶️</button>
+      <p class="fine" id="fall-msg"></p>
+    </div>
+
+    <div id="g-quick" hidden>
+      <div class="sect"><h2>فين يروح ده؟</h2><span id="sortscore">0 صح</span></div>
+      <div class="sortcard" id="sortcard">
+        <div class="item" id="sort-emo">🥤</div>
+        <div class="itemname" id="sort-name">كوباية بلاستيك</div>
+        <button class="saybig" id="sort-say">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>
+          اسمع
+        </button>
+        <div class="bins">
+          <button class="bin plastic" data-bin="plastic"><span>♻️</span>بلاستيك</button>
+          <button class="bin paper" data-bin="paper"><span>📄</span>ورق</button>
+          <button class="bin food" data-bin="food"><span>🍎</span>أكل</button>
+        </div>
       </div>
     </div>
   </section>
@@ -224,6 +327,11 @@
   <section id="v-stars" hidden>
     <div class="sect"><h2>نجومي وشاراتي</h2><span id="starcount"></span></div>
     <div class="badges" id="badgelist"></div>
+    <div class="cert">
+      <div class="t">شهادة صديق البيئة 🌍</div>
+      <div class="n" id="cert-name">ماريا</div>
+      <div class="s" id="cert-body"></div>
+    </div>
   </section>
 
   <section id="v-stories" hidden>
@@ -242,6 +350,27 @@
       </div>
     </div>
   </section>
+
+  <section id="v-shop" hidden>
+    <div class="sect"><h2>متجر ماريا</h2><span id="shop-leaves"></span></div>
+    <div class="shopgrid" id="shopgrid"></div>
+    <div class="sect"><h2>سطح البيت</h2><span>الديكور اللي تشتريه بيظهر على السطح</span></div>
+    <div class="roof" id="roof2"></div>
+  </section>
+
+  <section id="v-plant" hidden>
+    <div class="sect"><h2 id="plant-title">ازرع الشهر ده</h2><span id="plant-days"></span></div>
+    <div id="plantlist"></div>
+  </section>
+
+  <section id="v-family" hidden>
+    <div class="sect"><h2>تحدي العيلة</h2><span id="fam-week"></span></div>
+    <div id="famlist"></div>
+    <div id="fam-form" hidden style="display:grid;gap:8px;margin-bottom:10px"><input id="fam-name" type="text" maxlength="20" placeholder="اسم الطفل التاني" style="width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);font:inherit;font-size:16px;text-align:center;background:#fff"><button class="bigbtn" id="fam-save" style="margin-top:0">ضيف</button></div>
+    <button class="bigbtn" id="fam-add">ضيف طفل تاني ➕</button>
+    <button class="bigbtn yellow" id="report-btn">ابعت إنجازي 📤</button>
+    <div id="report-prev"></div>
+  </section>
 </div>
 
 <nav>
@@ -257,15 +386,18 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-2.5-2.5"/><path d="M17 17H7l2.5 2.5"/><path d="M17 7a5 5 0 0 1 0 10"/><path d="M7 17A5 5 0 0 1 7 7"/></svg>
     لعبة
   </button>
+  <button data-view="shop" aria-label="المتجر">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    المتجر
+  </button>
   <button data-view="stars" aria-label="نجوم">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 18l-5.8 3 1.1-6.5L2.5 9.9l6.6-1z"/></svg>
     نجوم
   </button>
-  <button data-view="stories" aria-label="قصص">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg>
-    قصص
-  </button>
 </nav>
+
+<div class="welcome" id="welcome" hidden><div class="box"><div id="w-maria"></div><h2>أهلًا! أنا صاحبتك الجديدة،<br>تحبي تناديني بإيه؟</h2><input id="w-name" type="text" maxlength="20" placeholder="اكتب الاسم" autocomplete="off"><div class="chips" id="w-chips"></div><button class="bigbtn" id="w-start">يلا نبدأ</button></div></div>
+<div class="sheet" id="sheet" hidden><div class="inner"><h3>الإعدادات <span style="font-size:12px;color:#93a89b;font-weight:400">v3</span></h3><button class="btn" id="rename">تغيير اسم البطلة</button><button class="btn ghost" id="close-sheet">إغلاق</button></div></div>
 
 <div class="toast" id="toast">برافو! ⭐</div>
 
@@ -301,7 +433,8 @@ var BADGES = [
   {id:"ten",    e:"🌳", n:"بطل البيئة",  s:"١٠ مهام"},
   {id:"sorter", e:"♻️", n:"خبير فرز",    s:"١٠ فرازات صح"},
   {id:"reader", e:"📖", n:"قاريء",       s:"قصتين"},
-  {id:"star",   e:"⭐", n:"نجم لامع",    s:"٥٠ نقطة"}
+  {id:"star",   e:"⭐", n:"نجم لامع",    s:"٥٠ نقطة"},
+  {id:"week",   e:"🔥", n:"بطل الأسبوع", s:"٧ أيام ورا بعض"}
 ];
 var STORIES = [
   {t:"ماريا والبحر", s:"قصة عن البلاستيك", pages:[
@@ -328,6 +461,85 @@ var STORIES = [
 ];
 var SPEAKER = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>';
 
+var MISSIONS = [
+  {e:"💧", t:"اقفل الحنفية وانت بتغسل سنانك"},
+  {e:"💡", t:"اطفي النور في أوضة فاضية"},
+  {e:"♻️", t:"افصل الورق عن البلاستيك في كيسين"},
+  {e:"🌿", t:"اسقي نبتة في البيت"},
+  {e:"🛍️", t:"خد شنطة قماش للسوق"},
+  {e:"🐦", t:"حط مية للعصافير على الشباك"},
+  {e:"📄", t:"استخدم وشين الورقة"},
+  {e:"🔌", t:"افصل الشاحن بعد ما تخلص"},
+  {e:"🚶", t:"امشي مشوار صغير بدل العربية"},
+  {e:"🥤", t:"خد زمزمتك بدل الكوباية البلاستيك"},
+  {e:"🧹", t:"لمّ ٣ حاجات من الأرض ورتبهم"},
+  {e:"🪟", t:"افتح الشباك بدل المكيف ساعة"},
+  {e:"🚿", t:"خلي الاستحمام أقصر بدقيقتين"},
+  {e:"📺", t:"اطفي التلفزيون لما تسيبه"},
+  {e:"🍽️", t:"كل أكلك ومتسيبش حاجة في الطبق"},
+  {e:"🎨", t:"استخدم الكرتون الفاضي في الرسم"},
+  {e:"🎒", t:"رتب شنطة المدرسة وافصل الورق"},
+  {e:"💡", t:"اسأل أهلك لو فيه لمبة موفرة"},
+  {e:"🌱", t:"ازرع بذرة في كوباية"},
+  {e:"🪴", t:"نضف مكان النبتة وشيل الورق الناشف"},
+  {e:"🗑️", t:"حط سلة للورق جنب مكتبك"},
+  {e:"🥤", t:"متستخدمش الشفاطة البلاستيك"},
+  {e:"🍎", t:"اغسل الفاكهة في طبق مش تحت الحنفية"},
+  {e:"🛒", t:"اجمع الأكياس ورجّعهم للسوق"},
+  {e:"🚪", t:"اطفي اللمبات وانت خارج من البيت"},
+  {e:"🧻", t:"استخدم فوطة بدل المناديل مرة"},
+  {e:"🗑️", t:"ساعد في ترتيب سلة الزبالة"},
+  {e:"🌳", t:"اتفرج على شجرة في الشارع وعد أوراقها"},
+  {e:"👨‍👩‍👧", t:"علّم حد في البيت حاجة عن التوفير"},
+  {e:"📝", t:"اعمل لستة ٣ حاجات للبيئة الأسبوع ده"}
+];
+
+var SHOP = [
+  {id:"hat",   e:"🧢", n:"قبعة",        c:30, kind:"wear"},
+  {id:"sun",   e:"🕶️", n:"نضارة شمس",   c:40, kind:"wear"},
+  {id:"dress", e:"👗", n:"فستان أخضر",  c:60, kind:"wear"},
+  {id:"bag",   e:"👜", n:"شنطة",        c:50, kind:"wear"},
+  {id:"lights",e:"✨", n:"لمبات",       c:70, kind:"roof"},
+  {id:"chair", e:"🪑", n:"كرسي",        c:80, kind:"roof"},
+  {id:"pot",   e:"🪴", n:"حوض زرع",     c:90, kind:"roof"}
+];
+
+var PLANTS = {
+  mint:    {e:"🌿", n:"نعناع",        steps:["هات فرع نعناع من السوق","حطه في كوباية مية ٥ أيام","ازرعه في أصيص فيه تراب","حطه في شمس الصبح واسقيه كل يومين"]},
+  basil:   {e:"🍃", n:"ريحان",        steps:["هات بذور ريحان","انثرها في أصيص فيه تراب خفيف","اسقيه مية قليلة كل يوم","حطه في مكان مشمس"]},
+  tomato:  {e:"🍅", n:"طماطم",        steps:["هات شتلة طماطم صغيرة","ازرعها في أصيص كبير","حطها في شمس قوية","اسقيه كل يوم الصبح"]},
+  pepper:  {e:"🌶️", n:"فلفل",         steps:["هات بذور فلفل","انقعها في مية ليلة","ازرعها في تراب","اسقيه لما التراب ينشف"]},
+  parsley: {e:"🌱", n:"بقدونس",       steps:["هات بذور بقدونس","انثرها في أصيص","غطيها بتراب خفيف","اسقيه كل يومين"]},
+  lettuce: {e:"🥬", n:"خس",           steps:["هات بذور خس","ازرعها في أصيص فيه شمس","اسقيه كل يوم","اقطف الورق الكبير الأول"]},
+  cucumber:{e:"🥒", n:"خيار",         steps:["هات بذور خيار","ازرعها في أصيص كبير","حطها في شمس قوية","اسقيه كل يوم"]},
+  radish:  {e:"🌰", n:"فجل",          steps:["هات بذور فجل","ازرعها في تراب خفيف","اسقيه كل يومين","هيطلع بسرعة في ٣ أسابيع"]},
+  spinach: {e:"🥬", n:"سبانخ",        steps:["هات بذور سبانخ","ازرعها في أصيص فيه شمس خفيفة","اسقيه كل يومين","اقطف الورق من بره"]},
+  sun:     {e:"🌻", n:"عبّاد الشمس",  steps:["هات بذرة عبّاد شمس","ازرعها في أصيص كبير","حطها في شمس قوية","اسقيه كل يوم وشوفها بتكبر"]}
+};
+
+var SEASON = {
+  1:["parsley","spinach","radish","lettuce"],
+  2:["tomato","pepper","parsley","lettuce"],
+  3:["tomato","pepper","cucumber","basil"],
+  4:["basil","mint","cucumber","sun"],
+  5:["mint","basil","cucumber","pepper"],
+  6:["mint","basil","sun"],
+  7:["mint","basil","sun"],
+  8:["mint","basil","pepper"],
+  9:["mint","parsley","spinach","radish"],
+  10:["spinach","radish","lettuce","parsley"],
+  11:["lettuce","spinach","radish","parsley"],
+  12:["lettuce","spinach","radish","parsley"]
+};
+
+var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var FALL_ITEMS = [
+  {e:"🥤", b:"plastic"},{e:"🍌", b:"food"},{e:"📰", b:"paper"},{e:"🍾", b:"plastic"},
+  {e:"🍎", b:"food"},{e:"📦", b:"paper"},{e:"🛍️", b:"plastic"},{e:"🥕", b:"food"},
+  {e:"📄", b:"paper"},{e:"🧃", b:"plastic"},{e:"🍞", b:"food"},{e:"📚", b:"paper"},
+  {e:"🥫", b:"plastic"},{e:"🍇", b:"food"},{e:"✉️", b:"paper"}
+];
+
 var KEY = "ecokids.v1";
 var S = null;
 
@@ -335,8 +547,11 @@ function today(){ return new Date().toISOString().slice(0,10); }
 function load(){ try{ var r = localStorage.getItem(KEY); if(r) return JSON.parse(r); }catch(e){} return null; }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function newState(){
-  return { mode:"young", points:0, day:today(), done:[], sortRight:0, sortTotal:0,
-           stories:[], badges:[], tasksTotal:0 };
+  return { v:3, mode:"young", points:0, day:today(), done:[], sortRight:0, sortTotal:0,
+           stories:[], badges:[], tasksTotal:0, name:"ماريا", named:false,
+           daily:{day:"",done:false}, streak:{n:0,last:""}, weekStart:weekKey(), weekPoints:0,
+           shop:{owned:[],worn:{}}, roof:{owned:[],on:[]}, plant:{day:"",watered:0},
+           family:[], gameBest:0, leaves:0 };
 }
 function $(id){ return document.getElementById(id); }
 var toastTimer=null;
@@ -366,6 +581,10 @@ function stageFor(p){
   if(p >= 20)  return {name:"برعم", r:.4};
   return {name:"بذرة صغيرة", r:.22};
 }
+
+var PRESETS = ["ماريا", "نور", "سلمى", "ليلى", "ياسمين"];
+function heroName(){ return (S && S.name) ? S.name : "ماريا"; }
+function withName(text){ return String(text).split("ماريا").join(heroName()); }
 
 /* ---------- speech ---------- */
 var synth = window.speechSynthesis || null;
@@ -440,15 +659,19 @@ function speak(text, btn, done){
 
 /* ---------- maria ---------- */
 function mariaSVG(){
-  return '<svg width="160" height="140" viewBox="0 0 160 140" aria-label="ماريا السلحفاة">' +
+  var w = (S && S.shop && S.shop.worn) ? S.shop.worn : {};
+  var dress = w.dress ? '<path d="M48 74 q32 18 64 0 l-10 32 q-22 12 -44 0 z" fill="#2fae5f"/>' : '';
+  var hat = w.hat ? '<path d="M52 86 h56" stroke="#e05252" stroke-width="7" stroke-linecap="round"/><path d="M60 86 a20 20 0 0 1 40 0 z" fill="#ff6b6b"/>' : '';
+  var sun = w.sun ? '<rect x="62" y="94" width="18" height="12" rx="6" fill="#22333b"/><rect x="80" y="94" width="18" height="12" rx="6" fill="#22333b"/><rect x="78" y="98" width="4" height="4" fill="#22333b"/>' : '';
+  var bag = w.bag ? '<rect x="116" y="86" width="22" height="18" rx="6" fill="#b07a4a"/><path d="M122 86 v-6 a5 5 0 0 1 10 0 v6" stroke="#8a5a30" stroke-width="3" fill="none"/>' : '';
+  return '<svg width="160" height="140" viewBox="0 0 160 140" aria-label="' + heroName() + ' السلحفاة">' +
     '<ellipse cx="80" cy="133" rx="46" ry="6" fill="#e7e0cc"/>' +
     '<ellipse cx="30" cy="106" rx="16" ry="10" fill="#2b8a4a" transform="rotate(-30 30 106)"/>' +
     '<ellipse cx="130" cy="106" rx="16" ry="10" fill="#2b8a4a" transform="rotate(30 130 106)"/>' +
     '<ellipse cx="80" cy="64" rx="50" ry="40" fill="#2b8a4a"/>' +
     '<ellipse cx="80" cy="64" rx="41" ry="32" fill="#3fae5f"/>' +
     '<path d="M80 36 l15 11 -6 17 h-18 l-6 -17z" fill="#2b8a4a" opacity=".4"/>' +
-    '<path d="M50 60 l13 -7 7 15 -13 9z" fill="#2b8a4a" opacity=".28"/>' +
-    '<path d="M110 60 l-13 -7 -7 15 13 9z" fill="#2b8a4a" opacity=".28"/>' +
+    dress +
     '<circle cx="80" cy="104" r="24" fill="#8ed9a5"/>' +
     '<circle cx="63" cy="110" r="5" fill="#ffb3b3" opacity=".75"/>' +
     '<circle cx="97" cy="110" r="5" fill="#ffb3b3" opacity=".75"/>' +
@@ -459,6 +682,7 @@ function mariaSVG(){
     '<circle cx="72.6" cy="99" r="1.6" fill="#ffffff"/>' +
     '<circle cx="90.6" cy="99" r="1.6" fill="#ffffff"/>' +
     '<path d="M70 112 q10 9 20 0" stroke="#1f3b2c" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    sun + hat + bag +
     '<ellipse cx="26" cy="80" rx="18" ry="11" fill="#57c47a" transform="rotate(-28 26 80)"/>' +
     '<ellipse cx="134" cy="80" rx="18" ry="11" fill="#57c47a" transform="rotate(28 134 80)"/>' +
     '</svg>';
@@ -484,13 +708,15 @@ function render(){
   for(var i=0;i<modes.length;i++) modes[i].classList.toggle("on", modes[i].dataset.mode === S.mode);
   $("pts").textContent = S.points;
   $("maria").innerHTML = mariaSVG();
+  $("hi").textContent = "أهلًا! أنا " + heroName() + " 🐢";
   var st = stageFor(S.points);
   $("tree").innerHTML = treeSVG(st.r);
   $("stage").textContent = st.name;
   $("hi-sub").textContent = S.mode === "young"
     ? "تعالى نعتني بكوكبنا سوا"
     : "كل مهمة بتعملها بتحمي حاجة حقيقية";
-  renderTasks(); renderSortScore(); renderBadges(); renderStories();
+  renderTasks(); renderSortScore(); renderBadges(); renderStories(); renderCert();
+  renderMission(); renderStreak(); renderShop(); renderPlant(); renderFamily();
 }
 function renderTasks(){
   var list = $("tasklist");
@@ -541,7 +767,7 @@ function completeTask(t, el){
   S.tasksTotal += 1;
   award(); save();
   el.classList.add("pop");
-  toast("برافو ماريا! ⭐");
+  toast("برافو " + heroName() + "! ⭐");
   render();
 }
 function award(){
@@ -552,8 +778,14 @@ function award(){
   if(S.sortRight >= 10) give("sorter");
   if(S.stories.length >= 2) give("reader");
   if(S.points >= 50) give("star");
+  if((S.streak && S.streak.n >= 7)) give("week");
 }
 function renderSortScore(){ $("sortscore").textContent = S.sortRight + " صح"; }
+function renderCert(){
+  var st = stageFor(S.points);
+  $("cert-name").textContent = heroName();
+  $("cert-body").textContent = "المرحلة: " + st.name + " · النقط: " + S.points + " · المهام: " + S.tasksTotal + " · شكرًا إنك بتساعد كوكبنا 🌍";
+}
 function renderBadges(){
   var wrap = $("badgelist");
   wrap.innerHTML = "";
@@ -577,7 +809,7 @@ function renderStories(){
     b.className = "storybtn";
     var e = document.createElement("span"); e.className = "e"; e.textContent = st.pages[0].e;
     var body = document.createElement("span");
-    var t = document.createElement("span"); t.className = "t"; t.textContent = st.t;
+    var t = document.createElement("span"); t.className = "t"; t.textContent = withName(st.t);
     var s = document.createElement("span"); s.className = "s";
     s.textContent = st.s + " · " + st.pages.length + " صفحات";
     body.appendChild(t); body.appendChild(s);
@@ -625,7 +857,7 @@ function openStory(i){
 function drawPage(){
   var st = STORIES[openIdx];
   $("rd-emo").textContent = st.pages[pageIdx].e;
-  $("rd-txt").textContent = st.pages[pageIdx].x;
+  $("rd-txt").textContent = withName(st.pages[pageIdx].x);
   var dots = $("rd-dots"); dots.innerHTML = "";
   st.pages.forEach(function(_, k){
     var i = document.createElement("i");
@@ -637,7 +869,7 @@ function drawPage(){
 $("rd-say").addEventListener("click", function(ev){
   var st = STORIES[openIdx];
   if(!st) return;
-  speak(st.pages[pageIdx].x, ev.currentTarget);
+  speak(withName(st.pages[pageIdx].x), ev.currentTarget);
 });
 $("sort-say").addEventListener("click", function(ev){
   if(!currentSort) return;
@@ -656,7 +888,7 @@ $("rd-back").addEventListener("click", function(){
   $("reader").hidden = true;
   $("storylist").hidden = false;
 });
-var views = ["home","tasks","sort","stars","stories"];
+var views = ["home","tasks","sort","shop","stars","stories","plant","family"];
 var navBtns = document.querySelectorAll("nav button");
 for(var ni=0; ni<navBtns.length; ni++){
   navBtns[ni].addEventListener("click", function(ev){
@@ -664,9 +896,8 @@ for(var ni=0; ni<navBtns.length; ni++){
     stopSpeech();
     for(var k=0;k<navBtns.length;k++) navBtns[k].classList.remove("on");
     b.classList.add("on");
-    views.forEach(function(v){ $("v-" + v).hidden = (v !== b.dataset.view); });
-    if(b.dataset.view === "sort") nextSort();
-    window.scrollTo(0,0);
+    if(b.dataset.view === "sort") stopFall();
+    showView(b.dataset.view);
   });
 }
 var modeBtns = document.querySelectorAll(".mode");
@@ -678,17 +909,462 @@ for(var mi=0; mi<modeBtns.length; mi++){
     save(); render();
   });
 }
-$("go-tasks").addEventListener("click", function(){
-  document.querySelector('nav button[data-view="tasks"]').click();
-});
-$("go-sort").addEventListener("click", function(){
-  document.querySelector('nav button[data-view="sort"]').click();
-});
+function migrate(){
+  if(S.leaves === undefined) S.leaves = S.points || 0;
+  var d = newState();
+  Object.keys(d).forEach(function(k){ if(S[k] === undefined) S[k] = d[k]; });
+  if(!S.shop) S.shop = {owned:[],worn:{}};
+  if(!S.shop.owned) S.shop.owned = [];
+  if(!S.shop.worn) S.shop.worn = {};
+  if(!S.roof) S.roof = {owned:[],on:[]};
+  if(!S.roof.on) S.roof.on = [];
+  if(!S.plant) S.plant = {day:"",watered:0};
+  if(!S.daily) S.daily = {day:"",done:false};
+  if(!S.streak) S.streak = {n:0,last:""};
+  if(!S.family) S.family = [];
+  if(!S.badges) S.badges = [];
+  if(!S.stories) S.stories = [];
+  if(!S.name) S.name = "ماريا";
+  var w = weekKey();
+  if(S.weekStart !== w){ S.weekStart = w; S.weekPoints = 0; }
+  S.family.forEach(function(f){
+    if(f.weekStart !== w){ f.weekStart = w; f.weekPoints = 0; }
+    if(!f.shop) f.shop = {owned:[],worn:{}};
+    if(!f.roof) f.roof = {owned:[],on:[]};
+    if(!f.plant) f.plant = {day:"",watered:0};
+    if(!f.daily) f.daily = {day:"",done:false};
+    if(!f.streak) f.streak = {n:0,last:""};
+    if(!f.badges) f.badges = [];
+    if(!f.family) f.family = [];
+  });
+  save();
+}
+function wire(){
+  $("mission-done").addEventListener("click", doMission);
+  $("fall-start").addEventListener("click", startFall);
+  var fb = document.querySelectorAll("[data-fbin]");
+  for(var i=0;i<fb.length;i++) fb[i].addEventListener("click", function(ev){ tapFall(ev.currentTarget.dataset.fbin); });
+  var lv = document.querySelectorAll("#fall-levels button");
+  for(var j=0;j<lv.length;j++) lv[j].addEventListener("click", function(ev){
+    FALL.level = Number(ev.currentTarget.dataset.lvl);
+    syncLevels();
+  });
+  var tb = document.querySelectorAll("[data-tab]");
+  for(var k=0;k<tb.length;k++) tb[k].addEventListener("click", function(ev){
+    var t = ev.currentTarget.dataset.tab;
+    for(var m=0;m<tb.length;m++) tb[m].classList.toggle("on", tb[m].dataset.tab === t);
+    $("g-fall").hidden = (t !== "fall");
+    $("g-quick").hidden = (t !== "quick");
+    if(t === "quick") nextSort();
+    if(t === "fall") stopFall();
+  });
+  var qb = document.querySelectorAll("[data-go]");
+  for(var n=0;n<qb.length;n++) qb[n].addEventListener("click", function(ev){ showView(ev.currentTarget.dataset.go); });
+  $("fam-add").addEventListener("click", function(){ $("fam-form").hidden = !$("fam-form").hidden; });
+  $("fam-save").addEventListener("click", addChild);
+  $("report-btn").addEventListener("click", shareReport);
+}
+function todayKey(){ return new Date().toISOString().slice(0,10); }
+function weekKey(){
+  var d = new Date();
+  var day = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - day);
+  return d.toISOString().slice(0,10);
+}
+function addLeaves(n){
+  if(!n || n < 0) return;
+  S.points += n;
+  S.leaves = (S.leaves || 0) + n;
+  S.weekPoints = (S.weekPoints || 0) + n;
+  award(); save();
+}
+function bumpStreak(){
+  var t = todayKey();
+  if(S.streak.last === t) return;
+  var y = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+  S.streak.n = (S.streak.last === y) ? (S.streak.n + 1) : 1;
+  S.streak.last = t;
+  if(S.streak.n >= 7 && S.badges.indexOf("week") < 0) S.badges.push("week");
+}
+function missionFor(day){
+  var h = 7;
+  for(var i=0;i<day.length;i++) h = (h * 31 + day.charCodeAt(i)) >>> 0;
+  return MISSIONS[h % MISSIONS.length];
+}
+function renderMission(){
+  var t = todayKey();
+  if(S.daily.day !== t){ S.daily.day = t; S.daily.done = false; }
+  var m = missionFor(t);
+  $("mission-em").textContent = m.e;
+  $("mission-tx").textContent = m.t;
+  var d = new Date(t + "T12:00:00Z");
+  $("mission-date").textContent = d.getUTCDate() + " " + MONTHS[d.getUTCMonth()];
+  var btn = $("mission-done");
+  if(S.daily.done){
+    btn.textContent = "خلصتها النهارده ✓";
+    btn.disabled = true;
+  } else {
+    btn.textContent = "خلصت ✓";
+    btn.disabled = false;
+  }
+}
+function doMission(){
+  if(S.daily.done) return;
+  S.daily.done = true;
+  bumpStreak();
+  addLeaves(10);
+  save(); render();
+  toast("+10 ورقات 🍃");
+}
+function renderStreak(){
+  var n = S.streak.n || 0;
+  $("streak").textContent = "🔥 سلسلة الأيام: " + n + (n === 1 ? " يوم" : " يوم");
+}
+function renderRoof(){
+  var on = S.roof.on || [];
+  var html = "";
+  on.forEach(function(id){
+    var it = null;
+    for(var i=0;i<SHOP.length;i++) if(SHOP[i].id === id) it = SHOP[i];
+    if(it) html += '<span class="dec" title="' + it.n + '">' + it.e + '</span>';
+  });
+  $("roof").innerHTML = html;
+  $("roof2").innerHTML = html || '<span class="dec">فاضي — اشتري ديكور</span>';
+}
+function renderShop(){
+  $("shop-leaves").textContent = "عندك " + (S.leaves || 0) + " ورقة 🍃";
+  var grid = $("shopgrid");
+  grid.innerHTML = "";
+  SHOP.forEach(function(it){
+    var owned = S.shop.owned.indexOf(it.id) >= 0;
+    var on = it.kind === "wear" ? !!S.shop.worn[it.id] : (S.roof.on || []).indexOf(it.id) >= 0;
+    var d = document.createElement("div");
+    d.className = "sitem";
+    var e = document.createElement("div"); e.className = "e"; e.textContent = it.e;
+    var n = document.createElement("div"); n.className = "n"; n.textContent = it.n;
+    var c = document.createElement("div"); c.className = "c"; c.textContent = it.c + " ورقة";
+    var b = document.createElement("button");
+    if(!owned){
+      b.textContent = "اشتري";
+      if((S.leaves || 0) < it.c){ b.className = "off"; b.textContent = "محتاج " + it.c; }
+      b.addEventListener("click", function(){ buyItem(it); });
+    } else if(it.kind === "wear"){
+      b.className = on ? "wear" : "";
+      b.textContent = on ? "اقلعها" : "البسها";
+      b.addEventListener("click", function(){ toggleWear(it); });
+    } else {
+      b.className = on ? "wear" : "";
+      b.textContent = on ? "شيلها" : "حطها";
+      b.addEventListener("click", function(){ toggleRoof(it); });
+    }
+    d.appendChild(e); d.appendChild(n); d.appendChild(c); d.appendChild(b);
+    grid.appendChild(d);
+  });
+  renderRoof();
+}
+function buyItem(it){
+  if(S.shop.owned.indexOf(it.id) >= 0) return;
+  if((S.leaves || 0) < it.c){ toast("محتاج " + it.c + " ورقة"); return; }
+  S.leaves -= it.c;
+  S.shop.owned.push(it.id);
+  if(it.kind === "wear") S.shop.worn[it.id] = true;
+  else S.roof.on.push(it.id);
+  save(); render();
+  toast("اشتريت " + it.n + "! 🎉");
+}
+function toggleWear(it){
+  S.shop.worn[it.id] = !S.shop.worn[it.id];
+  save(); render();
+}
+function toggleRoof(it){
+  var i = S.roof.on.indexOf(it.id);
+  if(i >= 0) S.roof.on.splice(i,1); else S.roof.on.push(it.id);
+  save(); render();
+}
+function renderPlant(){
+  var m = new Date().getMonth() + 1;
+  $("plant-title").textContent = "ازرع في " + MONTHS[m-1];
+  $("plant-days").textContent = "سقيت " + (S.plant.watered || 0) + " مرة";
+  var list = $("plantlist");
+  list.innerHTML = "";
+  var t = todayKey();
+  (SEASON[m] || []).forEach(function(key){
+    var pl = PLANTS[key];
+    if(!pl) return;
+    var card = document.createElement("div");
+    card.className = "plantcard";
+    var h = document.createElement("div"); h.className = "h";
+    var e = document.createElement("span"); e.textContent = pl.e;
+    var nm = document.createElement("span"); nm.textContent = pl.n;
+    h.appendChild(e); h.appendChild(nm);
+    card.appendChild(h);
+    var ol = document.createElement("ol");
+    pl.steps.forEach(function(st){ var li = document.createElement("li"); li.textContent = st; ol.appendChild(li); });
+    card.appendChild(ol);
+    var b = document.createElement("button");
+    b.className = "water";
+    if(S.plant.day === t){ b.textContent = "سقيت النهارده ✓"; b.disabled = true; }
+    else { b.textContent = "سقيت النهاردة 💧"; b.addEventListener("click", waterPlant); }
+    card.appendChild(b);
+    list.appendChild(card);
+  });
+}
+function waterPlant(){
+  var t = todayKey();
+  if(S.plant.day === t) return;
+  S.plant.day = t;
+  S.plant.watered = (S.plant.watered || 0) + 1;
+  addLeaves(5);
+  save(); render();
+  toast("+5 ورقات 💧");
+}
+var SNAP = ["name","points","leaves","weekPoints","badges","tasksTotal","stories","sortRight","sortTotal","shop","roof","plant","daily","streak","day","done","named","gameBest"];
+function snap(){ var o={}; SNAP.forEach(function(k){ o[k]=S[k]; }); return o; }
+function applySnap(o){ SNAP.forEach(function(k){ if(o[k]!==undefined) S[k]=o[k]; }); }
+function famList(){
+  var all=[{id:"me", name:heroName(), week:S.weekPoints||0, points:S.points}];
+  (S.family||[]).forEach(function(f){ all.push({id:f.id, name:f.name, week:f.weekPoints||0, points:f.points}); });
+  all.sort(function(a,b){ return b.week-a.week; });
+  return all;
+}
+function renderFamily(){
+  var wrap=$("famlist"); wrap.innerHTML="";
+  famList().forEach(function(p,i){
+    var row=document.createElement("div");
+    row.className="famrow"+(p.id==="me"?" on":"");
+    var rk=document.createElement("div"); rk.className="rk"; rk.textContent=(i+1);
+    var nm=document.createElement("div"); nm.className="nm"; nm.textContent=p.name+(p.id==="me"?" (الحالي)":"");
+    var pt=document.createElement("div"); pt.className="pt"; pt.textContent=p.week+" 🍃";
+    row.appendChild(rk); row.appendChild(nm); row.appendChild(pt);
+    if(p.id!=="me"){
+      var sw=document.createElement("button");
+      sw.textContent="بدّل";
+      sw.style.cssText="background:var(--cyan);color:#0b4b53;font-weight:900;border-radius:12px;padding:6px 10px;font-size:12px;margin-inline-start:8px";
+      sw.addEventListener("click", function(){ switchTo(p.id); });
+      row.appendChild(sw);
+    }
+    wrap.appendChild(row);
+  });
+}
+function switchTo(id){
+  var i=-1;
+  for(var k=0;k<S.family.length;k++) if(S.family[k].id===id) i=k;
+  if(i<0) return;
+  var target=S.family[i];
+  var mine=snap();
+  S.family[i]=Object.assign({}, mine, {id: target.id});
+  applySnap(target);
+  S.named=true;
+  save(); render(); renderFamily();
+  toast("أهلًا " + heroName() + "! 👋");
+}
+function addChild(){
+  var inp=$("fam-name");
+  var v=(inp.value||"").trim().slice(0,20);
+  if(v.length<2){ toast("اكتب الاسم الأول"); return; }
+  S.family.push({
+    id:"k"+Date.now().toString(36), name:v, points:0, weekPoints:0, badges:[], tasksTotal:0,
+    stories:[], sortRight:0, sortTotal:0, shop:{owned:[],worn:{}}, roof:{owned:[],on:[]},
+    plant:{day:"",watered:0}, daily:{day:"",done:false}, streak:{n:0,last:""},
+    day:todayKey(), done:[], named:true
+  });
+  inp.value=""; $("fam-form").hidden=true;
+  save(); renderFamily();
+  toast("ضفنا " + v + " 🎉");
+}
+function rr(x,px,py,w,h,r){
+  x.beginPath();
+  x.moveTo(px+r,py);
+  x.arcTo(px+w,py,px+w,py+h,r);
+  x.arcTo(px+w,py+h,px,py+h,r);
+  x.arcTo(px,py+h,px,py,r);
+  x.arcTo(px,py,px+w,py,r);
+  x.closePath();
+}
+function buildReportCanvas(){
+  var c=document.createElement("canvas"); c.width=1080; c.height=1350;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#5ec96a"); g.addColorStop(.55,"#3fae5f"); g.addColorStop(1,"#2f9fb8");
+  x.fillStyle=g; x.fillRect(0,0,1080,1350);
+  x.fillStyle="#fbf7ec"; rr(x,54,80,972,1190,56); x.fill();
+  x.direction="rtl"; x.textAlign="center";
+  x.fillStyle="#5d7a68"; x.font="bold 40px sans-serif";
+  x.fillText("إنجازي في EcoKids", 540, 175);
+  x.fillStyle="#2b8a4a"; x.font="bold 92px sans-serif";
+  x.fillText(heroName(), 540, 640);
+  var st=stageFor(S.points);
+  x.fillStyle="#5d7a68"; x.font="bold 36px sans-serif";
+  x.fillText("وصلت لمرحلة " + st.name, 540, 700);
+  var boxes=[[S.points,"ورقات"],[(S.streak&&S.streak.n)||0,"أيام متتابعة"],[(S.badges||[]).length,"شارة"]];
+  boxes.forEach(function(b,i){
+    var bx=120+i*290;
+    x.fillStyle="#e4f6e8"; rr(x,bx,750,250,150,28); x.fill();
+    x.fillStyle="#2b8a4a"; x.font="bold 64px sans-serif";
+    x.fillText(String(b[0]), bx+125, 830);
+    x.fillStyle="#5d7a68"; x.font="bold 26px sans-serif";
+    x.fillText(b[1], bx+125, 872);
+  });
+  x.fillStyle="#5d7a68"; x.font="bold 30px sans-serif";
+  x.fillText("شاراتي", 540, 970);
+  x.font="54px sans-serif";
+  var earned=(S.badges||[]).map(function(id){
+    var out="🌱";
+    BADGES.forEach(function(b){ if(b.id===id) out=b.e; });
+    return out;
+  }).slice(0,6);
+  x.fillText(earned.join("  ") || "لسه في الأول 🌱", 540, 1045);
+  var d=new Date();
+  x.fillStyle="#93a89b"; x.font="bold 26px sans-serif";
+  x.fillText(d.getDate() + " / " + (d.getMonth()+1) + " / " + d.getFullYear(), 540, 1215);
+  return c;
+}
+function makeReport(){
+  return new Promise(function(res){
+    var c=buildReportCanvas();
+    var img=new Image();
+    var done=false;
+    function finish(){ if(done) return; done=true; res(c); }
+    img.onload=function(){
+      try{ c.getContext("2d").drawImage(img, 390, 200, 300, 262); }catch(e){}
+      finish();
+    };
+    img.onerror=finish;
+    setTimeout(finish, 900);
+    img.src="data:image/svg+xml;charset=utf-8," + encodeURIComponent(mariaSVG());
+  });
+}
+function shareReport(){
+  makeReport().then(function(c){
+    c.toBlob(function(blob){
+      if(!blob){ toast("مقدرتش أعمل الصورة"); return; }
+      var url=URL.createObjectURL(blob);
+      var prev=$("report-prev");
+      if(prev){ prev.innerHTML=""; var im=document.createElement("img"); im.src=url; im.alt="إنجازي"; im.style.cssText="width:100%;border-radius:20px;margin-top:12px"; prev.appendChild(im); }
+      var file=null;
+      try{ file=new File([blob],"ecokids.png",{type:"image/png"}); }catch(e){}
+      if(file && navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file], title:"إنجازي في EcoKids"}).catch(function(){});
+      } else {
+        var a=document.createElement("a"); a.href=url; a.download="ecokids.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        toast("الصورة اتحفظت — ابعتها من معرض الصور");
+      }
+    },"image/png");
+  });
+}
+var FALL={running:false, level:1, score:0, idx:0, total:10, cur:null, timer:null};
+function fallDuration(){ return [3000,2200,1500][FALL.level-1]; }
+function startFall(){
+  if(FALL.running){ stopFall(); return; }
+  FALL.running=true; FALL.score=0; FALL.idx=0;
+  $("fall-score").textContent="0 صح";
+  $("fall-msg").textContent="";
+  $("fall-start").textContent="وقّف ⏸";
+  nextFall();
+}
+function stopFall(){
+  FALL.running=false; clearTimeout(FALL.timer);
+  $("falling").hidden=true;
+  $("fall-start").textContent="العب تاني ▶️";
+}
+function nextFall(){
+  if(!FALL.running) return;
+  if(FALL.idx>=FALL.total){ endFall(); return; }
+  FALL.idx++;
+  FALL.cur=FALL_ITEMS[Math.floor(Math.random()*FALL_ITEMS.length)];
+  var el=$("falling");
+  el.textContent=FALL.cur.e;
+  el.hidden=false;
+  el.style.transition="none";
+  el.style.top="0px";
+  void el.offsetHeight;
+  el.style.transition="top " + fallDuration() + "ms linear";
+  el.style.top="250px";
+  clearTimeout(FALL.timer);
+  FALL.timer=setTimeout(missFall, fallDuration());
+}
+function missFall(){
+  if(!FALL.running) return;
+  $("falling").hidden=true;
+  toast("فاتتك! 🤔");
+  setTimeout(nextFall, 320);
+}
+function tapFall(bin){
+  if(!FALL.running || !FALL.cur) return;
+  if(bin===FALL.cur.b){
+    FALL.score++;
+    $("fall-score").textContent=FALL.score + " صح";
+    toast("صح! ⭐");
+    clearTimeout(FALL.timer);
+    $("falling").hidden=true;
+    setTimeout(nextFall, 240);
+  } else {
+    toast("جرّب تاني 🤔");
+  }
+}
+function endFall(){
+  FALL.running=false;
+  $("falling").hidden=true;
+  $("fall-start").textContent="العب تاني ▶️";
+  var leaves=FALL.score*2;
+  if(leaves>0) addLeaves(leaves);
+  $("fall-msg").textContent="خلصت المستوى " + FALL.level + ": " + FALL.score + " من " + FALL.total + " · كسبت " + leaves + " ورقة";
+  if(FALL.score>=8 && FALL.level<3){ FALL.level++; syncLevels(); }
+  save(); render();
+}
+function syncLevels(){
+  var bs=document.querySelectorAll("#fall-levels button");
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", Number(bs[i].dataset.lvl)===FALL.level);
+}
+function showView(v){
+  var all=["home","tasks","sort","shop","stars","stories","plant","family"];
+  all.forEach(function(x){ var el=$("v-"+x); if(el) el.hidden=(x!==v); });
+  var nb=document.querySelectorAll("nav button");
+  for(var i=0;i<nb.length;i++) nb[i].classList.toggle("on", nb[i].dataset.view===v);
+  window.scrollTo(0,0);
+}
+var picked = "ماريا";
+function buildChips(){
+  var wrap = $("w-chips"); wrap.innerHTML = "";
+  PRESETS.forEach(function(n){
+    var b = document.createElement("button");
+    b.className = "chip" + (n === picked ? " on" : "");
+    b.textContent = n;
+    b.addEventListener("click", function(){ picked = n; $("w-name").value = n; buildChips(); });
+    wrap.appendChild(b);
+  });
+}
+function openWelcome(isFirst){
+  picked = S.name || "ماريا";
+  $("w-maria").innerHTML = mariaSVG();
+  $("w-name").value = isFirst ? "" : (S.name || "");
+  buildChips();
+  $("welcome").hidden = false;
+  setTimeout(function(){ try{ $("w-name").focus(); }catch(e){} }, 250);
+}
+function saveName(){
+  var v = ($("w-name").value || "").trim();
+  if(!v) v = picked || "ماريا";
+  if(v.length > 20) v = v.slice(0, 20);
+  S.name = v; S.named = true; save();
+  $("welcome").hidden = true;
+  render();
+  toast("يلا نبدأ! 🌱");
+}
+$("w-start").addEventListener("click", saveName);
+$("w-name").addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); saveName(); } });
+$("open-settings").addEventListener("click", function(){ $("sheet").hidden = false; });
+$("close-sheet").addEventListener("click", function(){ $("sheet").hidden = true; });
+$("rename").addEventListener("click", function(){ $("sheet").hidden = true; openWelcome(false); });
+
 S = load() || newState();
-if(!S.badges) S.badges = [];
-if(!S.stories) S.stories = [];
+migrate();
 render();
 nextSort();
+syncLevels();
+wire();
+if(!S.named) openWelcome(true);
 </script>
 <script>
 if ("serviceWorker" in navigator) {
