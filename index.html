@@ -230,6 +230,33 @@
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tabs button{flex:1;padding:11px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:13px;color:var(--ink-soft)}
 .tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.locked{position:relative;opacity:.85}
+.locked::after{content:"🔒 للأبطال بس";position:absolute;inset-inline-end:8px;top:8px;background:#2b3a31;color:#ffd76a;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:99px}
+.cert.gold{border-color:#e0b02a;background:linear-gradient(180deg,#fffbe9,#fff4cc)}
+.cert.gold .t{color:#8a6100}
+.cert.gold .n{color:#a8791a}
+.lockline{margin-top:10px;font-weight:900;font-size:12.5px;color:#8a6100}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hcard{background:#fff;border:2px solid var(--line);border-radius:24px;padding:14px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.05);position:relative}
+.hcard .e{font-size:40px}
+.hcard .n{font-weight:900;font-size:14.5px;margin-top:4px}
+.hcard .d{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.hero-area{background:#eaf7ff;border:2px solid var(--line);border-radius:24px;padding:12px;margin-top:10px}
+.mem{display:grid;gap:8px}
+.mcard{aspect-ratio:1;background:var(--green);border-radius:14px;display:grid;place-items:center;font-size:24px;color:transparent;transition:.2s;box-shadow:0 4px 0 #2b8a4a}
+.mcard.open{background:#fff;color:inherit;border:2px solid var(--line)}
+.mcard.done{background:var(--yellow-l);border:2px solid var(--yellow);color:inherit}
+.seabox{position:relative;height:300px;background:linear-gradient(180deg,#bfe9f7,#7fd3ea);border-radius:18px;overflow:hidden}
+.float{position:absolute;font-size:32px;cursor:pointer}
+.dropzone{position:relative;height:300px;background:linear-gradient(180deg,#d9f2ff,#a9dcf3);border-radius:18px;overflow:hidden}
+.drop{position:absolute;font-size:24px}
+.bucket{position:absolute;bottom:2px;font-size:38px}
+.puz{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;padding:4px;border-radius:16px}
+.puz .pc{aspect-ratio:1;background-repeat:no-repeat;border-radius:8px;cursor:pointer;border:2px solid transparent;background-color:#eee}
+.puz .pc.sel{border-color:var(--green)}
+.hud{display:flex;gap:12px;justify-content:center;margin-top:10px;font-weight:900;font-size:14px;color:var(--ink-soft)}
+.hud b{color:var(--green-d)}
+.gate-q{font-size:20px;font-weight:900;text-align:center;margin:6px 0}
   .toast{
     position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;
     background:var(--green);color:#fff;font-weight:900;font-size:16px;padding:12px 22px;border-radius:99px;
@@ -271,6 +298,7 @@
       <div class="quick">
         <button data-go="stories"><span>📖</span>قصص</button>
         <button data-go="plant"><span>🌿</span>ازرع دلوقتي</button>
+        <button data-go="heroes"><span>🦸</span>ألعاب الأبطال</button>
         <button data-go="family"><span>👨‍👩‍👧</span>تحدي العيلة</button>
         <button data-go="tasks"><span>🎯</span>كل المهام</button>
       </div>
@@ -295,6 +323,8 @@
         <button data-lvl="1" class="on">مستوى ١</button>
         <button data-lvl="2">مستوى ٢</button>
         <button data-lvl="3">مستوى ٣</button>
+        <button data-lvl="4" class="pro-lvl">🔒 مستوى ٤</button>
+        <button data-lvl="5" class="pro-lvl">🔒 مستوى ٥</button>
       </div>
       <div class="stage2" id="stage2"><div class="falling" id="falling" hidden>🥤</div></div>
       <div class="bins2">
@@ -332,6 +362,12 @@
       <div class="n" id="cert-name">ماريا</div>
       <div class="s" id="cert-body"></div>
     </div>
+    <div class="cert gold" id="gold-cert">
+      <div class="t">🏅 شهادة ذهبية</div>
+      <div class="n" id="gold-name">—</div>
+      <div class="s" id="gold-body"></div>
+      <div class="lockline" id="gold-lock">🔒 للأبطال بس</div>
+    </div>
   </section>
 
   <section id="v-stories" hidden>
@@ -361,6 +397,16 @@
   <section id="v-plant" hidden>
     <div class="sect"><h2 id="plant-title">ازرع الشهر ده</h2><span id="plant-days"></span></div>
     <div id="plantlist"></div>
+  </section>
+
+  <section id="v-heroes" hidden>
+    <div class="sect"><h2>ألعاب الأبطال</h2><span id="heroes-note"></span></div>
+    <div class="heroes" id="heroes-list"></div>
+    <div id="hero-play" hidden>
+      <div class="hero-area" id="hero-area"></div>
+      <div class="hud" id="hero-hud"></div>
+      <button class="bigbtn" id="hero-exit">رجوع للألعاب</button>
+    </div>
   </section>
 
   <section id="v-family" hidden>
@@ -396,8 +442,28 @@
   </button>
 </nav>
 
+<div class="sheet" id="gate" hidden>
+  <div class="inner">
+    <h3>للأبطال بس 🔒</h3>
+    <div id="gate-math">
+      <p class="gate-q" id="gate-q">—</p>
+      <input id="gate-a" inputmode="numeric" placeholder="الإجابة" style="width:100%;padding:14px;border-radius:16px;border:2px solid var(--line);font:inherit;font-size:18px;text-align:center;background:#fff">
+      <p class="err" id="gate-err"></p>
+      <button class="btn" id="gate-ok">دخول</button>
+    </div>
+    <div id="gate-pay" hidden>
+      <p style="font-size:14px;line-height:1.8;color:#5d7a68">النسخة الكاملة بـ <b>٥٠ جنيه مرة واحدة</b> وتفتح: ٥ قصص، ٣ أزياء لماريا، مستويين لعبة، الشهادة الذهبية، و٤ ألعاب أبطال.</p>
+      <a class="btn" id="wa-link" href="#" target="_blank" rel="noopener" style="text-align:center;display:block;text-decoration:none">كلّمنا على واتساب</a>
+      <label class="field" style="margin-top:14px"><span>كود التفعيل</span><input id="gate-code" placeholder="ECO-XXXXXX" autocomplete="off"></label>
+      <p class="err" id="gate-cerr"></p>
+      <button class="btn" id="gate-activate">فعّل النسخة</button>
+    </div>
+    <button class="btn ghost" id="gate-close">إغلاق</button>
+  </div>
+</div>
+
 <div class="welcome" id="welcome" hidden><div class="box"><div id="w-maria"></div><h2>أهلًا! أنا صاحبتك الجديدة،<br>تحبي تناديني بإيه؟</h2><input id="w-name" type="text" maxlength="20" placeholder="اكتب الاسم" autocomplete="off"><div class="chips" id="w-chips"></div><button class="bigbtn" id="w-start">يلا نبدأ</button></div></div>
-<div class="sheet" id="sheet" hidden><div class="inner"><h3>الإعدادات <span style="font-size:12px;color:#93a89b;font-weight:400">v3</span></h3><button class="btn" id="rename">تغيير اسم البطلة</button><button class="btn ghost" id="close-sheet">إغلاق</button></div></div>
+<div class="sheet" id="sheet" hidden><div class="inner"><h3>الإعدادات <span style="font-size:12px;color:#93a89b;font-weight:400">v5</span></h3><button class="btn ghost" id="rename">تغيير اسم البطلة</button><label class="field"><span>صوت القراءة</span><select id="voice-sel"></select></label><button class="btn ghost" id="voice-test2">جرّب الصوت</button><div class="fine" id="pro-state" style="text-align:center"></div><button class="btn ghost" id="open-gate">كود التفعيل</button><button class="btn ghost" id="close-sheet">إغلاق</button></div></div>
 
 <div class="toast" id="toast">برافو! ⭐</div>
 
@@ -459,6 +525,68 @@ var STORIES = [
     {e:"🌍", x:"والشهر اللي بعده، فاتورة البيت قلت!"}
   ]}
 ];
+STORIES.push(
+  {t:"القطة والكرتونة", s:"قصة عن إعادة الاستخدام", pro:false, pages:[
+    {e:"🐱", x:"كانت فيه قطة صغيرة بتدور على بيت."},
+    {e:"📦", x:"لقيت كرتونة كبيرة رميتها في الشارع."},
+    {e:"✂️", x:"الأطفال نضفوها وقصوا ليها باب وشباك."},
+    {e:"🏠", x:"بقت بيت دافي للقطة."},
+    {e:"🤔", x:"سؤال: تعرف حاجة في بيتك تقدر تعيد استخدامها؟"}
+  ]},
+  {t:"يوم بلا بلاستيك", s:"قصة عن الاختيار", pro:false, pages:[
+    {e:"🌞", x:"قررت العيلة تعمل يوم كامل من غير بلاستيك."},
+    {e:"🧺", x:"خدوا شنط قماش للسوق."},
+    {e:"🥤", x:"وشربوا من زمزمتهم بدل الكوبايات."},
+    {e:"🍎", x:"اشتروا فاكهة من غير أكياس."},
+    {e:"🤔", x:"سؤال: تقدر تعمل يوم زي ده انت كمان؟"}
+  ]},
+  {t:"رحلة قطرة مية", s:"قصة عن الماء", pro:true, pages:[
+    {e:"💧", x:"أنا قطرة مية صغيرة."},
+    {e:"☁️", x:"كنت في السحاب، ونزلت في المطر."},
+    {e:"🌱", x:"شربتني شجرة كبيرة."},
+    {e:"🚰", x:"وبعدها وصلت لحنفية اتقفلت بسرعة."},
+    {e:"🤔", x:"سؤال: ليه لازم نقفل الحنفية؟"}
+  ]},
+  {t:"النحلة الشغالة", s:"قصة عن النحل", pro:true, pages:[
+    {e:"🐝", x:"نحلة صغيرة بتطير من وردة لوردة."},
+    {e:"🌻", x:"بتجمع الرحيق وتساعد الورد يكبر."},
+    {e:"🍯", x:"وترجع بالعسل للخلايا."},
+    {e:"🚫", x:"لما الناس بترش مبيدات، النحل بيعيا."},
+    {e:"🤔", x:"سؤال: إيه اللي بيخلي النحل يعيش؟"}
+  ]},
+  {t:"صديق الشمس", s:"قصة عن الطاقة", pro:true, pages:[
+    {e:"☀️", x:"الشمس بتدينا نور وحرارة كل يوم."},
+    {e:"🔆", x:"في ناس بتحول ضوء الشمس لكهربا."},
+    {e:"🏠", x:"وبيستخدموها في البيت من غير تلوث."},
+    {e:"🌍", x:"فالهوا بيبقى أنضف."},
+    {e:"🤔", x:"سؤال: إيه فايدة الطاقة الشمسية؟"}
+  ]},
+  {t:"الغابة الصامتة", s:"قصة عن الأشجار", pro:true, pages:[
+    {e:"🌳", x:"كانت فيه غابة كبيرة فيها عصافير كتير."},
+    {e:"🪓", x:"جه ناس قطعوا شجر كتير."},
+    {e:"🐦", x:"العصافير مش لاقية مكان تعيش فيه."},
+    {e:"🌱", x:"الأطفال زرعوا شجر جديد."},
+    {e:"🤔", x:"سؤال: ليه الشجر مهم للعصافير؟"}
+  ]},
+  {t:"بطل الحي", s:"قصة عن المسؤولية", pro:true, pages:[
+    {e:"🧒", x:"سامي لاحظ إن الشارع مليان زبالة."},
+    {e:"🧹", x:"قرر يبدأ هو ويمسك المكنسة."},
+    {e:"👨‍👩‍👧", x:"جيرانه شافوه وساعدوه."},
+    {e:"✨", x:"الشارع بقى أنضف وأحلى."},
+    {e:"🤔", x:"سؤال: مين مسؤول عن نضافة الشارع؟"}
+  ]}
+);
+
+
+var CODE_HASHES = ["730ceaf7","a0fccef4","d0b4b0e6","7127768a","b87d6102","2c040ed3","7cc7c94e","28625b49","e2474834","25c1aa38","faf68236","7049d653","4fd93bd7","ac3bdf3c","3e29aa33","e06e173d","6cd0125e","b6469f00","155b290d","02f0a12c","3dbb629e","8dfae749","4b5ef2e5","3e00d828","0bd04fca","72389eed","32cc4498","3a840d1c","d88bfa3c","0805a325","a8711cb6","3ab2cbb0","d7f1c6df","25b669e4","8e06a869","dddfaf6b","b1e89da7","f5450ebe","71459a9a","fdb021e7","0c91c85a","f6901d5d","8a07d767","6b3f9788","1c0e15be","8b790f12","fa805eb9","45d8a449","a9ef155d","ce64bb5e","1a70e422","a59dff0d","bde6acd3","1618b8c1","65232262","34853b44","902ffec9","f64b814d","d293d9da","42b41e84","7a19a3b0","500630a8","3fec2d71","d9e96e88","cf641588","6a93a1b8","3b4f6437","df6a67e4","fb7b0b16","a53a3026","bf766f51","fe7bf2ca","f4fbdd90","7b90e211","fa0fee28","4473df8e","53f3f670","b5c86211","c26a735f","a17426d8","b366b5a6","89b9f8bf","115d5a3f","77c4b245","586417ea","6ee984de","b7b7c6b8","9f55ba80","88993148","bf82bbeb","49dd26aa","e11055f5","c3fb9406","c8dfe9bb","b25f012b","0f681b00","39740195","45903cd3","dae8f262","c6dff4ed"];
+
+var HERO_GAMES = [
+  {id:"memory", e:"🃏", n:"لعبة الذاكرة",   d:"لاقي كل اتنين شبه بعض"},
+  {id:"sea",    e:"🌊", n:"نضف البحر",      d:"دوس على الزبالة بس"},
+  {id:"drops",  e:"💧", n:"اجمع نقط المية", d:"حرك الجردل والقط النقط"},
+  {id:"puzzle", e:"🧩", n:"ركب الصورة",     d:"رتّب ٩ حتت مكانهم"}
+];
+
 var SPEAKER = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>';
 
 var MISSIONS = [
@@ -503,6 +631,12 @@ var SHOP = [
   {id:"chair", e:"🪑", n:"كرسي",        c:80, kind:"roof"},
   {id:"pot",   e:"🪴", n:"حوض زرع",     c:90, kind:"roof"}
 ];
+
+SHOP.push(
+  {id:"princess", e:"👸", n:"فستان أميرة", c:0, kind:"wear", pro:true},
+  {id:"astro",    e:"🚀", n:"بدلة رائد فضاء", c:0, kind:"wear", pro:true},
+  {id:"hero",     e:"🦸", n:"زي بطل خارق", c:0, kind:"wear", pro:true}
+);
 
 var PLANTS = {
   mint:    {e:"🌿", n:"نعناع",        steps:["هات فرع نعناع من السوق","حطه في كوباية مية ٥ أيام","ازرعه في أصيص فيه تراب","حطه في شمس الصبح واسقيه كل يومين"]},
@@ -551,7 +685,7 @@ function newState(){
            stories:[], badges:[], tasksTotal:0, name:"ماريا", named:false,
            daily:{day:"",done:false}, streak:{n:0,last:""}, weekStart:weekKey(), weekPoints:0,
            shop:{owned:[],worn:{}}, roof:{owned:[],on:[]}, plant:{day:"",watered:0},
-           family:[], gameBest:0, leaves:0 };
+           family:[], gameBest:0, leaves:0, pro:false, voiceName:"", heroesBest:{} };
 }
 function $(id){ return document.getElementById(id); }
 var toastTimer=null;
@@ -598,6 +732,39 @@ if(synth){
   refreshVoices();
   if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = refreshVoices;
 }
+function pickVoice(){
+  if(S && S.voiceName){
+    for(var i=0;i<voices.length;i++) if(voices[i].name === S.voiceName) return voices[i];
+  }
+  var ar = [];
+  for(var j=0;j<voices.length;j++){ if(/^ar([-_]|$)/i.test(voices[j].lang)) ar.push(voices[j]); }
+  var female = /(laila|layla|salma|zeina|hoda|amany|amani|sana|maryam|fatima|noor|female|woman)/i;
+  for(var k=0;k<ar.length;k++){ if(female.test(ar[k].name)) return ar[k]; }
+  if(ar.length) return ar[0];
+  return null;
+}
+function renderVoiceSelect(){
+  var sel = $("voice-sel");
+  if(!sel) return;
+  refreshVoices();
+  sel.innerHTML = "";
+  var auto = document.createElement("option");
+  auto.value = "";
+  auto.textContent = "تلقائي (أحسن صوت عربي)";
+  sel.appendChild(auto);
+  voices.forEach(function(v){
+    var o = document.createElement("option");
+    o.value = v.name;
+    o.textContent = v.name + " · " + v.lang;
+    if(S.voiceName === v.name) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+function renderProState(){
+  var el = $("pro-state");
+  if(!el) return;
+  el.textContent = isPro() ? "النسخة الكاملة مفتوحة 🎉" : "النسخة المجانية";
+}
 function arabicVoice(){
   for(var i=0;i<voices.length;i++){ if(/^ar([-_]|$)/i.test(voices[i].lang)) return voices[i]; }
   return null;
@@ -638,11 +805,11 @@ function speak(text, btn, done){
     try{ synth.resume(); }catch(e){}
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "ar-EG";
-    u.rate = 0.85;
-    u.pitch = 1.05;
+    u.rate = 0.8;
+    u.pitch = 1.15;
     u.volume = 1;
-    var ar = arabicVoice();
-    if(ar) u.voice = ar;
+    var v = pickVoice();
+    if(v){ u.voice = v; u.lang = v.lang || "ar-EG"; }
     u.onstart = function(){ lastSpeechError = ""; };
     u.onend = function(){ clearSpeaking(); if(done) done("ok"); };
     u.onerror = function(ev){
@@ -717,6 +884,7 @@ function render(){
     : "كل مهمة بتعملها بتحمي حاجة حقيقية";
   renderTasks(); renderSortScore(); renderBadges(); renderStories(); renderCert();
   renderMission(); renderStreak(); renderShop(); renderPlant(); renderFamily();
+  renderGold(); renderHeroes(); renderProState();
 }
 function renderTasks(){
   var list = $("tasklist");
@@ -814,7 +982,9 @@ function renderStories(){
     s.textContent = st.s + " · " + st.pages.length + " صفحات";
     body.appendChild(t); body.appendChild(s);
     b.appendChild(e); b.appendChild(body);
-    b.addEventListener("click", function(){ openStory(i); });
+    var locked = st.pro && !isPro();
+    if(locked) b.className = "storybtn locked";
+    b.addEventListener("click", function(){ if(locked){ openGate(); return; } openStory(i); });
     list.appendChild(b);
   });
 }
@@ -888,7 +1058,7 @@ $("rd-back").addEventListener("click", function(){
   $("reader").hidden = true;
   $("storylist").hidden = false;
 });
-var views = ["home","tasks","sort","shop","stars","stories","plant","family"];
+var views = ["home","tasks","sort","shop","stars","stories","plant","family","heroes"];
 var navBtns = document.querySelectorAll("nav button");
 for(var ni=0; ni<navBtns.length; ni++){
   navBtns[ni].addEventListener("click", function(ev){
@@ -911,6 +1081,9 @@ for(var mi=0; mi<modeBtns.length; mi++){
 }
 function migrate(){
   if(S.leaves === undefined) S.leaves = S.points || 0;
+  if(S.pro === undefined) S.pro = false;
+  if(S.voiceName === undefined) S.voiceName = "";
+  if(!S.heroesBest) S.heroesBest = {};
   var d = newState();
   Object.keys(d).forEach(function(k){ if(S[k] === undefined) S[k] = d[k]; });
   if(!S.shop) S.shop = {owned:[],worn:{}};
@@ -946,7 +1119,9 @@ function wire(){
   for(var i=0;i<fb.length;i++) fb[i].addEventListener("click", function(ev){ tapFall(ev.currentTarget.dataset.fbin); });
   var lv = document.querySelectorAll("#fall-levels button");
   for(var j=0;j<lv.length;j++) lv[j].addEventListener("click", function(ev){
-    FALL.level = Number(ev.currentTarget.dataset.lvl);
+    var n = Number(ev.currentTarget.dataset.lvl);
+    if(n > 3 && !isPro()){ openGate(); return; }
+    FALL.level = n;
     syncLevels();
   });
   var tb = document.querySelectorAll("[data-tab]");
@@ -963,6 +1138,21 @@ function wire(){
   $("fam-add").addEventListener("click", function(){ $("fam-form").hidden = !$("fam-form").hidden; });
   $("fam-save").addEventListener("click", addChild);
   $("report-btn").addEventListener("click", shareReport);
+  $("gate-ok").addEventListener("click", gateOk);
+  $("gate-close").addEventListener("click", closeGate);
+  $("gate-activate").addEventListener("click", activate);
+  $("gate-a").addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); gateOk(); } });
+  $("gate-code").addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); activate(); } });
+  $("open-gate").addEventListener("click", function(){ $("sheet").hidden = true; openGate(); });
+  $("voice-test2").addEventListener("click", function(){ speak("أهلًا بيك في إيكو كيدز، أنا " + heroName(), this); });
+  $("voice-sel").addEventListener("change", function(){
+    S.voiceName = $("voice-sel").value || "";
+    save();
+    speak("أهلًا بيك في إيكو كيدز", $("voice-test2"));
+  });
+  $("hero-exit").addEventListener("click", function(){ stopHeroGame(); showView("heroes"); });
+  renderVoiceSelect();
+  if(synth && synth.addEventListener){ try{ synth.addEventListener("voiceschanged", renderVoiceSelect); }catch(e){} }
 }
 function todayKey(){ return new Date().toISOString().slice(0,10); }
 function weekKey(){
@@ -1036,6 +1226,7 @@ function renderShop(){
   var grid = $("shopgrid");
   grid.innerHTML = "";
   SHOP.forEach(function(it){
+    var proLocked = it.pro && !isPro();
     var owned = S.shop.owned.indexOf(it.id) >= 0;
     var on = it.kind === "wear" ? !!S.shop.worn[it.id] : (S.roof.on || []).indexOf(it.id) >= 0;
     var d = document.createElement("div");
@@ -1044,7 +1235,12 @@ function renderShop(){
     var n = document.createElement("div"); n.className = "n"; n.textContent = it.n;
     var c = document.createElement("div"); c.className = "c"; c.textContent = it.c + " ورقة";
     var b = document.createElement("button");
-    if(!owned){
+    if(proLocked){
+      d.className = "sitem locked";
+      b.className = "off";
+      b.textContent = "للأبطال بس";
+      b.addEventListener("click", openGate);
+    } else if(!owned){
       b.textContent = "اشتري";
       if((S.leaves || 0) < it.c){ b.className = "off"; b.textContent = "محتاج " + it.c; }
       b.addEventListener("click", function(){ buyItem(it); });
@@ -1118,7 +1314,7 @@ function waterPlant(){
   save(); render();
   toast("+5 ورقات 💧");
 }
-var SNAP = ["name","points","leaves","weekPoints","badges","tasksTotal","stories","sortRight","sortTotal","shop","roof","plant","daily","streak","day","done","named","gameBest"];
+var SNAP = ["name","points","leaves","weekPoints","pro","voiceName","heroesBest","badges","tasksTotal","stories","sortRight","sortTotal","shop","roof","plant","daily","streak","day","done","named","gameBest"];
 function snap(){ var o={}; SNAP.forEach(function(k){ o[k]=S[k]; }); return o; }
 function applySnap(o){ SNAP.forEach(function(k){ if(o[k]!==undefined) S[k]=o[k]; }); }
 function famList(){
@@ -1254,7 +1450,7 @@ function shareReport(){
   });
 }
 var FALL={running:false, level:1, score:0, idx:0, total:10, cur:null, timer:null};
-function fallDuration(){ return [3000,2200,1500][FALL.level-1]; }
+function fallDuration(){ return [3000,2200,1500,1100,800][FALL.level-1] || 1500; }
 function startFall(){
   if(FALL.running){ stopFall(); return; }
   FALL.running=true; FALL.score=0; FALL.idx=0;
@@ -1315,14 +1511,328 @@ function endFall(){
 }
 function syncLevels(){
   var bs=document.querySelectorAll("#fall-levels button");
-  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", Number(bs[i].dataset.lvl)===FALL.level);
+  for(var i=0;i<bs.length;i++){
+    var n = Number(bs[i].dataset.lvl);
+    bs[i].classList.toggle("on", n === FALL.level);
+    if(n > 3) bs[i].textContent = (isPro() ? "مستوى " : "🔒 مستوى ") + (n === 4 ? "٤" : "٥");
+  }
 }
 function showView(v){
-  var all=["home","tasks","sort","shop","stars","stories","plant","family"];
+  var all=["home","tasks","sort","shop","stars","stories","plant","family","heroes"];
   all.forEach(function(x){ var el=$("v-"+x); if(el) el.hidden=(x!==v); });
   var nb=document.querySelectorAll("nav button");
   for(var i=0;i<nb.length;i++) nb[i].classList.toggle("on", nb[i].dataset.view===v);
   window.scrollTo(0,0);
+}
+var WA_NUMBER = "201050106699";
+function isPro(){ return !!S.pro; }
+function normCode(v){
+  var c = String(v || "").toUpperCase().replace(/\s+/g, "");
+  if(!c) return "";
+  if(c.indexOf("ECO-") === 0) return c;
+  if(c.indexOf("ECO") === 0) return "ECO-" + c.slice(3);
+  if(c.length === 6) return "ECO-" + c;
+  return c;
+}
+function hashCode(str){
+  var h = 0x811c9dc5;
+  for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+}
+function tryActivate(code){
+  var c = normCode(code);
+  if(!c) return false;
+  var h = hashCode(c);
+  for(var i=0;i<CODE_HASHES.length;i++) if(CODE_HASHES[i] === h) return true;
+  return false;
+}
+var gateAnswer = 0, gatePassed = false;
+function openGate(){
+  var a = 3 + Math.floor(Math.random()*7), b = 2 + Math.floor(Math.random()*8);
+  gateAnswer = a + b;
+  gatePassed = false;
+  $("gate-q").textContent = "للأهل: " + a + " + " + b + " = ؟";
+  $("gate-a").value = "";
+  $("gate-err").textContent = "";
+  $("gate-code").value = "";
+  $("gate-cerr").textContent = "";
+  $("gate-math").hidden = false;
+  $("gate-pay").hidden = true;
+  $("wa-link").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("عايز أفعل النسخة الكاملة من EcoKids");
+  $("gate").hidden = false;
+}
+function gateOk(){
+  if(parseInt($("gate-a").value, 10) === gateAnswer){
+    gatePassed = true;
+    $("gate-math").hidden = true;
+    $("gate-pay").hidden = false;
+  } else {
+    $("gate-err").textContent = "الإجابة مش صح، جرب تاني";
+  }
+}
+function closeGate(){ $("gate").hidden = true; }
+function activate(){
+  var v = $("gate-code").value;
+  if(!tryActivate(v)){
+    $("gate-cerr").textContent = "الكود مش صح. اتأكد منه أو كلّمنا على واتساب.";
+    return;
+  }
+  S.pro = true;
+  SHOP.forEach(function(it){ if(it.pro && S.shop.owned.indexOf(it.id) < 0) S.shop.owned.push(it.id); });
+  save();
+  closeGate();
+  render();
+  toast("اتفتحت النسخة الكاملة! 🎉");
+}
+function renderGold(){
+  var el = $("gold-cert");
+  if(!el) return;
+  $("gold-name").textContent = isPro() ? heroName() : "🔒 —";
+  $("gold-body").textContent = isPro()
+    ? ("شهادة ذهبية لـ " + heroName() + " · " + S.points + " نقطة · " + (S.badges||[]).length + " شارة · سلسلة " + ((S.streak&&S.streak.n)||0) + " يوم")
+    : "الشهادة الذهبية جزء من النسخة الكاملة";
+  $("gold-lock").textContent = isPro() ? "🎖️ شهادة الأبطال" : "🔒 للأبطال بس — دوس عليها";
+  el.classList.toggle("locked", !isPro());
+  el.onclick = isPro() ? null : function(){ openGate(); };
+}
+function renderHeroes(){
+  var list = $("heroes-list");
+  if(!list) return;
+  list.innerHTML = "";
+  $("heroes-note").textContent = isPro() ? "كل الألعاب مفتوحة" : "🔒 للأبطال بس";
+  HERO_GAMES.forEach(function(g){
+    var d = document.createElement("button");
+    d.className = "hcard" + (!isPro() ? " locked" : "");
+    var e = document.createElement("div"); e.className = "e"; e.textContent = g.e;
+    var n = document.createElement("div"); n.className = "n"; n.textContent = g.n;
+    var dd = document.createElement("div"); dd.className = "d"; dd.textContent = g.d;
+    d.appendChild(e); d.appendChild(n); d.appendChild(dd);
+    d.addEventListener("click", function(){
+      if(!isPro()){ openGate(); return; }
+      startHeroGame(g.id);
+    });
+    list.appendChild(d);
+  });
+}
+var HG = {id:null, timers:[]};
+function heroHud(html){ var h=$("hero-hud"); if(h) h.innerHTML = html; }
+function heroClear(){ HG.timers.forEach(function(t){ clearInterval(t); }); HG.timers = []; }
+function stopHeroGame(){ heroClear(); $("hero-play").hidden = true; $("heroes-list").hidden = false; }
+function heroFinish(score, total, label){
+  heroClear();
+  var stars = score >= total ? 3 : (score >= Math.ceil(total*0.6) ? 2 : 1);
+  var leaves = stars * 5;
+  addLeaves(leaves);
+  var best = S.heroesBest[HG.id] || 0;
+  if(stars > best){ S.heroesBest[HG.id] = stars; }
+  save();
+  $("hero-area").innerHTML = '<div style="text-align:center;padding:18px 8px">'
+    + '<div style="font-size:54px">' + (stars === 3 ? "🏆" : stars === 2 ? "🎉" : "⭐") + '</div>'
+    + '<div style="font-weight:900;font-size:17px;margin-top:8px">' + label + '</div>'
+    + '<div style="font-size:26px;margin-top:6px">' + "⭐".repeat(stars) + '</div>'
+    + '<div style="margin-top:8px;color:#5d7a68;font-weight:800">+' + leaves + ' ورقة</div></div>';
+  heroHud('');
+  renderHeroes();
+}
+function startHeroGame(id){
+  HG.id = id;
+  heroClear();
+  $("heroes-list").hidden = true;
+  $("hero-play").hidden = false;
+  $("hero-area").innerHTML = "";
+  heroHud("");
+  if(id === "memory") startMemory(1);
+  else if(id === "sea") startSea(1);
+  else if(id === "drops") startDrops(1);
+  else startPuzzle(1);
+}
+var MEM = {level:1, cards:[], first:-1, lock:false, matched:0, pairs:4};
+function startMemory(lvl){
+  MEM.level = lvl || 1;
+  MEM.pairs = [4,6,8][MEM.level-1];
+  var pool = ["🐢","🌳","🐝","🌻","💧","🐟","🍎","🦋","🌱","🐦"].slice(0, MEM.pairs);
+  var deck = pool.concat(pool);
+  for(var i=deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=deck[i]; deck[i]=deck[j]; deck[j]=t; }
+  MEM.cards = deck; MEM.first = -1; MEM.lock = false; MEM.matched = 0;
+  var html = '<div class="mem" style="grid-template-columns:repeat(4,1fr)">';
+  deck.forEach(function(c,i){ html += '<div class="mcard" data-i="' + i + '">' + c + '</div>'; });
+  html += '</div>';
+  $("hero-area").innerHTML = html;
+  heroHud('<span>مستوى <b>' + MEM.level + '</b></span><span>لقيت <b id="h-mat">0</b> من ' + MEM.pairs + '</span>');
+  var cards = $("hero-area").querySelectorAll(".mcard");
+  for(var k=0;k<cards.length;k++) cards[k].addEventListener("click", function(ev){ flipCard(ev.currentTarget); });
+}
+function flipCard(el){
+  if(MEM.lock) return;
+  var i = Number(el.dataset.i);
+  if(el.classList.contains("done") || el.classList.contains("open")) return;
+  el.classList.add("open");
+  if(MEM.first < 0){ MEM.first = i; return; }
+  var a = MEM.first, b = i;
+  MEM.first = -1;
+  var cards = $("hero-area").querySelectorAll(".mcard");
+  if(MEM.cards[a] === MEM.cards[b]){
+    cards[a].classList.add("done"); cards[b].classList.add("done");
+    MEM.matched++;
+    var el2 = document.getElementById("h-mat");
+    if(el2) el2.textContent = MEM.matched;
+    if(MEM.matched === MEM.pairs){
+      setTimeout(function(){
+        if(MEM.level < 3){ toast("مستوى " + (MEM.level+1) + " 🎉"); startMemory(MEM.level+1); }
+        else heroFinish(MEM.pairs, MEM.pairs, "خلصت كل المستويات!");
+      }, 520);
+    }
+  } else {
+    MEM.lock = true;
+    setTimeout(function(){
+      cards[a].classList.remove("open");
+      cards[b].classList.remove("open");
+      MEM.lock = false;
+    }, 700);
+  }
+}
+function startSea(lvl){
+  var level = lvl || 1;
+  var n = 6 + level * 2;
+  var time = 25;
+  var score = 0;
+  var html = '<div class="seabox" id="seabox"></div>';
+  $("hero-area").innerHTML = html;
+  var box = $("seabox");
+  var trash = ["🥤","🛍️","🍾","🥫","🧃","📦"];
+  var fish = ["🐟","🐠","🐡","🐙","🦀","🐬"];
+  for(var i=0;i<n;i++){
+    var isTrash = Math.random() < 0.5;
+    var d = document.createElement("div");
+    d.className = "float";
+    d.textContent = isTrash ? trash[i % trash.length] : fish[i % fish.length];
+    d.dataset.trash = isTrash ? "1" : "0";
+    d.style.left = (5 + Math.random()*78) + "%";
+    d.style.top = (6 + Math.random()*72) + "%";
+    d.addEventListener("click", function(ev){
+      var t = ev.currentTarget;
+      if(!t.parentNode) return;
+      if(t.dataset.trash === "1"){ score++; toast("صح! ⭐"); }
+      else { score = Math.max(0, score - 1); toast("ده سمك! 🐟"); }
+      t.remove();
+      var sc = document.getElementById("h-score");
+      if(sc) sc.textContent = score;
+    });
+    box.appendChild(d);
+  }
+  var drift = setInterval(function(){
+    var els = box.querySelectorAll(".float");
+    for(var k=0;k<els.length;k++){
+      var el = els[k];
+      var x = parseFloat(el.style.left) + (Math.random()-0.5)*8;
+      var y = parseFloat(el.style.top) + (Math.random()-0.5)*8;
+      el.style.left = Math.max(2, Math.min(84, x)) + "%";
+      el.style.top = Math.max(2, Math.min(80, y)) + "%";
+    }
+  }, Math.max(240, 700 - level*140));
+  var tick = setInterval(function(){
+    time--;
+    var el = document.getElementById("h-time");
+    if(el) el.textContent = time;
+    if(time <= 0){
+      clearInterval(tick); clearInterval(drift);
+      heroFinish(score, 10, "خلصت البحر: " + score + " حاجة");
+    }
+  }, 1000);
+  HG.timers = [drift, tick];
+  heroHud('<span>لقيت <b id="h-score">0</b></span><span>فاضل <b id="h-time">' + time + '</b> ث</span>');
+}
+var DROPS = {x:45, items:[], score:0, time:30, level:1};
+function startDrops(lvl){
+  var level = lvl || 1;
+  DROPS.x = 45; DROPS.items = []; DROPS.score = 0; DROPS.time = 30;
+  $("hero-area").innerHTML = '<div class="dropzone" id="dz"><div class="bucket" id="bucket" style="left:45%">🪣</div></div>'
+    + '<div style="display:flex;gap:10px;margin-top:8px"><button class="bigbtn cyan" id="d-left" style="margin:0;padding:14px">◀</button>'
+    + '<button class="bigbtn cyan" id="d-right" style="margin:0;padding:14px">▶</button></div>';
+  var dz = $("dz");
+  var bucket = $("bucket");
+  function move(delta){
+    DROPS.x = Math.max(2, Math.min(88, DROPS.x + delta));
+    bucket.style.left = DROPS.x + "%";
+  }
+  $("d-left").addEventListener("click", function(){ move(-9); });
+  $("d-right").addEventListener("click", function(){ move(9); });
+  dz.addEventListener("click", function(ev){
+    var r = dz.getBoundingClientRect();
+    var pct = ((ev.clientX - r.left) / r.width) * 100;
+    move(pct - DROPS.x - 5);
+  });
+  var spawn = setInterval(function(){
+    var d = document.createElement("div");
+    d.className = "drop";
+    d.textContent = "💧";
+    var x = 4 + Math.random()*88;
+    d.style.left = x + "%";
+    d.style.top = "0px";
+    dz.appendChild(d);
+    DROPS.items.push({el:d, x:x, y:0});
+  }, Math.max(420, 900 - level*140));
+  var tick = setInterval(function(){
+    DROPS.items.forEach(function(it){
+      it.y += 7 + level*1.5;
+      it.el.style.top = it.y + "px";
+      if(it.y > 262){
+        if(Math.abs(it.x - DROPS.x - 4) < 11){ DROPS.score++; }
+        it.el.remove(); it.dead = true;
+      }
+    });
+    DROPS.items = DROPS.items.filter(function(it){ return !it.dead; });
+    var sc = document.getElementById("h-score");
+    if(sc) sc.textContent = DROPS.score;
+  }, 60);
+  var clock = setInterval(function(){
+    DROPS.time--;
+    var el = document.getElementById("h-time");
+    if(el) el.textContent = DROPS.time;
+    if(DROPS.time <= 0){
+      clearInterval(clock); clearInterval(spawn); clearInterval(tick);
+      heroFinish(DROPS.score, 8, "جمعت " + DROPS.score + " نقطة مية");
+    }
+  }, 1000);
+  HG.timers = [spawn, tick, clock];
+  heroHud('<span>جمعت <b id="h-score">0</b></span><span>فاضل <b id="h-time">30</b> ث</span>');
+}
+var PUZ = {order:[], sel:-1};
+function startPuzzle(lvl){
+  var emo = ["🌳","🐢","🦋","🌻"][Math.floor(Math.random()*4)];
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#dff3ff"/><text x="150" y="215" font-size="200" text-anchor="middle">' + emo + '</text></svg>';
+  var url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  PUZ.url = url; PUZ.sel = -1;
+  PUZ.order = [0,1,2,3,4,5,6,7,8];
+  do {
+    for(var i=PUZ.order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=PUZ.order[i]; PUZ.order[i]=PUZ.order[j]; PUZ.order[j]=t; }
+  } while (PUZ.order.join("") === "012345678");
+  drawPuzzle();
+  heroHud('<span>دوس على حتتين تبدلهم</span>');
+}
+function drawPuzzle(){
+  var html = '<div class="puz" id="puz">';
+  for(var slot=0; slot<9; slot++){
+    var piece = PUZ.order[slot];
+    var col = piece % 3, row = Math.floor(piece/3);
+    html += '<div class="pc" data-slot="' + slot + '" style="background-image:url(' + PUZ.url + ');background-size:300% 300%;background-position:' + (col*50) + '% ' + (row*50) + '%"></div>';
+  }
+  html += '</div>';
+  $("hero-area").innerHTML = html;
+  var tiles = $("hero-area").querySelectorAll(".pc");
+  for(var k=0;k<tiles.length;k++) tiles[k].addEventListener("click", function(ev){ tapPuzzle(ev.currentTarget); });
+}
+function tapPuzzle(el){
+  var slot = Number(el.dataset.slot);
+  if(PUZ.sel < 0){ PUZ.sel = slot; el.classList.add("sel"); return; }
+  if(PUZ.sel === slot){ PUZ.sel = -1; el.classList.remove("sel"); return; }
+  var a = PUZ.sel, b = slot;
+  var t = PUZ.order[a]; PUZ.order[a] = PUZ.order[b]; PUZ.order[b] = t;
+  PUZ.sel = -1;
+  drawPuzzle();
+  var solved = true;
+  for(var i=0;i<9;i++) if(PUZ.order[i] !== i) solved = false;
+  if(solved) setTimeout(function(){ heroFinish(9, 9, "ركّبت الصورة! 🧩"); }, 350);
 }
 var picked = "ماريا";
 function buildChips(){
@@ -1354,7 +1864,7 @@ function saveName(){
 }
 $("w-start").addEventListener("click", saveName);
 $("w-name").addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); saveName(); } });
-$("open-settings").addEventListener("click", function(){ $("sheet").hidden = false; });
+$("open-settings").addEventListener("click", function(){ $("sheet").hidden = false; renderVoiceSelect(); renderProState(); });
 $("close-sheet").addEventListener("click", function(){ $("sheet").hidden = true; });
 $("rename").addEventListener("click", function(){ $("sheet").hidden = true; openWelcome(false); });
 
