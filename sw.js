@@ -1,5 +1,5 @@
 'use strict';
-var CACHE = 'ecokids-v5';
+var CACHE = 'ecokids-v6';
 var ASSETS = [
   './',
   './index.html',
